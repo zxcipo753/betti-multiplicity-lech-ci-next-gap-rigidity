@@ -1,0 +1,1891 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,63,100}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Individual Betti--Multiplicity Inequalities, Betti- and Type-Strengthened Lech's Conjecture with Complete-Intersection Equality Rigidity, and Next-Gap 2\string^d + 2 Rigidity Across All Characteristics},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem*{corB}{Corollary B.1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Fr}{Fr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\edim}{edim}
+\DeclareMathOperator{\type}{type}
+\DeclareMathOperator{\htp}{ht}
+\DeclareMathOperator{\gr}{gr}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\qq}{\mathfrak q}
+\newcommand{\fa}{\mathfrak a}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ai}{A_\infty}
+\newcommand{\RG}{\mathbf R\Gamma}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\lotimes}{\otimes^{\mathbf L}}
+\newcommand{\ci}{\chi_\infty}
+\newcommand{\ehk}{e_{\mathrm{HK}}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\title{Individual Betti--Multiplicity Inequalities,\\
+Betti- and Type-Strengthened Lech's Conjecture\\
+with Complete-Intersection Equality Rigidity,\\
+and Next-Gap \(2^d + 2\) Rigidity Across All Characteristics}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For a short finite free complex with finite-length homology over a
+complete local ring, we bound the rank of each differential in terms
+of Dutta multiplicity. The orders of the differentials in a primary
+ideal may be prescribed separately. The bounds give individual Betti
+inequalities and estimates in terms of the length of zeroth homology.
+For a flat local map with Cohen--Macaulay closed fiber, we bound the
+multiplicity ratio below by the type and by the normalized total Betti
+number of the fiber. Equality in Lech's inequality forces the fiber
+to be a complete intersection. For arbitrary fibers we obtain a
+conclusion on the components of maximal dimension. Finally, a minimal
+short complex of total rank \(2^d+2\) in dimension \(d\ge3\) would
+violate an individual Buchsbaum--Eisenbud--Horrocks bound. We exclude
+this total in dimensions three and four.
+\end{abstract}
+
+\section{Introduction}
+
+Let \((R,\m,k)\) be a commutative Noetherian local ring of dimension
+\(d\). Consider a finite free complex
+\[
+ P=\bigl(0\longrightarrow R^{b_d}\xrightarrow{\partial_d}
+       R^{b_{d-1}}\longrightarrow\cdots
+       \xrightarrow{\partial_1}R^{b_0}\longrightarrow0\bigr).
+\]
+Following VandeBogert and Walker \cite[Definition~1.5]{VW25}, we call
+\(P\) \emph{tiny} if its homology has finite length and is nonzero.
+We call it \emph{minimal} if the entries of every differential belong
+to \(\m\). The New Intersection Theorem \cite{Rob89} makes \(d\)
+the least possible length. In particular \(H_0(P)\ne0\), since otherwise
+we could split off the bottom term and shift. The same reasoning applies
+to the reversed dual \(P^\vee_j=\operatorname{Hom}_R(P_{d-j},R)\).
+Indeed bounded exact complexes of projectives split, so duality preserves
+exactness on the punctured spectrum and detects contractibility.
+
+Assume \(d\ge1\). Tensoring with the residue field at any nonclosed
+prime gives an exact sequence of vector spaces. Thus the rank of the
+\(i\)-th differential there is the alternating tail
+\begin{equation}\label{tails}
+ r_i=\sum_{j=i}^d(-1)^{j-i}b_j,\qquad
+ r_0=r_{d+1}=0,\qquad b_j=r_j+r_{j+1}.
+\end{equation}
+In dimension three, for instance, \(r_2=b_2-b_3=b_1-b_0\).
+Separate upper bounds on the four Betti numbers give little control of
+this difference. The method below estimates the difference directly.
+
+\subsection{Ranks, multiplicity and colength}
+Write \(e(J,R)\) for Hilbert--Samuel multiplicity and \(e(R)=e(\m,R)\).
+For a complete ring let \(\ci(P)\) denote Dutta multiplicity, recalled in
+Section~\ref{sec:normal}. Iyengar, Ma and Walker \cite[Corollaries
+5.18, 5.19 and 7.2]{IMW22} obtained individual estimates using lim
+Ulrich points. In particular they proved
+\(\binom dj\ci(P)\ge b_j e(R)\) for minimal complexes over localizations
+of standard graded algebras at their homogeneous maximal ideals in
+positive characteristic. Their Conjecture~8.1 asks for
+\(\ci(P)\ge e(R)\) over every complete local ring.
+
+The solution of Lech's conjecture in \cite{Ope26} and Ma's account
+\cite[Theorems 1.2 and 1.5, Remark 2.10]{Ma26} give the stronger
+degree-zero estimate with coefficient \(b_0\). The preprint
+\cite[Theorems 1.2 and 1.3]{Anon26} gives individual term estimates in
+positive characteristic and a common-order length bound over
+equicharacteristic regular local rings. The distinction between terms
+and tails becomes essential when the orders vary. We use the exact
+average of Wu and Peng \cite[Proposition~C, \S6]{WP26} on the blowup,
+and pass from parameters to a prescribed primary ideal while retaining
+all the orders.
+
+For integers \(0=a_0<a_1<\cdots<a_d\) set
+\[
+ D_i(a)=\sum_{j=i}^d\frac{1}{\prod_{0\le l\le d,\ l\ne j}(a_l-a_j)},
+ \qquad
+ U_i(a)=\frac{1}{d!\,|D_i(a)|}\qquad(1\le i\le d).
+\]
+We prove below that \((-1)^iD_i(a)>0\).
+Write \(J(P)\) for the ideal generated by the entries of all the
+differentials. For minimal \(P\) it is \(\m\)-primary, since
+\(\partial_1\) surjects onto a nonzero free module off the closed point.
+
+\begin{mainthm}[Dutta multiplicity]\label{A}
+Let \(R\) be complete, \(d\ge1\), and \(P\) tiny. Let \(J\) be
+\(\m\)-primary and suppose
+\(\partial_j(P_j)\subseteq J^{e_j}P_{j-1}\) with \(e_j\ge1\).
+Set \(a_j=e_1+\cdots+e_j\) and \(a_0=0\). Then
+\begin{equation}\label{Aine}
+                 \ci(P)\ge U_i(a)\,r_i\,e(J,R)\qquad(1\le i\le d).
+\end{equation}
+For every minimal tiny complex one has
+\begin{align*}
+ \binom{d-1}{i-1}\ci(P)&\ge r_i e(J(P),R)\ge r_i e(R),\\
+ \binom dj\ci(P)&\ge b_j e(J(P),R)\ge b_j e(R),\\
+ 2^d\ci(P)&\ge \Bigl(\sum_j b_j\Bigr)e(J(P),R)
+                \ge \Bigl(\sum_j b_j\Bigr)e(R).
+\end{align*}
+More generally put \(D_0=D_{d+1}=0\). Then
+\[
+ d!\bigl(|D_j(a)|+|D_{j+1}(a)|\bigr)\ci(P)\ge b_j e(J,R).
+\]
+For \(e_1=\cdots=e_d=s\) this reads
+\(\binom dj\ci(P)\ge s^d b_j e(J,R)\). Equality in \eqref{Aine} holds at every
+index for pure resolutions with their degree gaps and for parameter
+Koszul complexes with the corresponding uniform orders.
+\end{mainthm}
+
+\begin{mainthm}[Zeroth homology]\label{B}
+Let \(R\) be any Noetherian local ring of dimension \(d\ge1\).
+In the notation of Theorem~\ref{A}, assume the order conditions with
+\(J=\m\). Put \(l=\ell_R H_0(P)\). Then \(l\ge U_i(a)r_i\) for every \(i\).
+In particular
+\[
+ \binom{d-1}{i-1}l\ge r_i,\qquad
+ \binom dj l\ge b_j,\qquad 2^d l\ge\sum_{j=0}^d b_j .
+\]
+For a complete local domain of residue characteristic \(p>0\) the
+right sides, including the unequal-order bound, can all be multiplied
+by \(e(R)/\ehk(R)\ge1\). Here \(\ehk\) is ordinary Hilbert--Kunz
+multiplicity in characteristic \(p\). In mixed characteristic we use
+the perfectoid length for a chosen normalization, with the residue
+field convention of Section~\ref{sec:hk}.
+\end{mainthm}
+
+\begin{corB}[Auslander--Buchsbaum--Serre rigidity]
+If a tiny complex has \(H_0(P)\cong k\), then \(R\) is regular
+and its minimal summand is the Koszul complex on a regular system of
+parameters. There is no assumption on higher homology.
+\end{corB}
+
+\subsection{What the closed fiber contributes}
+For a flat local homomorphism \((R,\m)\to(S,\n)\) of nonzero
+Noetherian local rings, put \(F=S/\m S\), \(m=\dim S\),
+\(t=\dim F\), \(h=\edim F-t\). If \(F\) is Cohen--Macaulay take a
+minimal Cohen presentation \(Q\twoheadrightarrow\widehat F\), so
+\(Q\) is regular local of dimension \(t+h\) and the kernel is in the
+square of its maximal ideal. Set
+\[
+ \beta_v=\dim_{\kappa}\Tor^Q_v(\widehat F,\kappa),\qquad
+ \beta(F)=\sum_{v=0}^h\beta_v,\qquad \kappa=S/\n.
+\]
+These numbers are intrinsic, being the dimensions of Koszul homology
+on a minimal generating set of the maximal ideal of \(F\).
+We apply the construction of \cite[Proposition~8.3]{IMW22} without
+discarding this resolution. Its last free rank records the type of \(F\).
+
+\begin{mainthm}[Flat local maps]\label{C}
+Suppose first that \(F\) is Cohen--Macaulay, as happens whenever
+\(\dim R=\dim S\). Set \(d=m+h\), define \(b_j\) by
+\[
+             \sum_{j=0}^d b_j z^j=(1+z)^m\sum_{v=0}^h\beta_v z^v,
+\]
+and, for \(d>0\), define \(r_i\) by \eqref{tails}. Then
+\begin{equation}\label{lech}
+ \frac{e(S)}{e(R)}\ge\frac{r_i}{\binom{d-1}{i-1}}\quad(1\le i\le d),
+ \qquad
+ \frac{e(S)}{e(R)}\ge\frac{b_j}{\binom dj}\quad(0\le j\le d).
+\end{equation}
+In particular
+\[
+ e(S)\ge\frac{\beta(F)}{2^h}e(R)\ge e(R),
+ \qquad e(S)\ge\type(F)e(R).
+\]
+If \(e(S)<2e(R)\), the fiber is Gorenstein. If \(e(S)=e(R)\),
+it is a complete intersection. If \(h\le4\) and \(F\) is not a
+complete intersection, then \(e(S)\ge\tfrac32e(R)\).
+
+For arbitrary \(F\), let \(\qq\) be any minimal prime of
+\(\m\widehat S\) with \(\dim(\widehat S/\qq)=t\), and put
+\(F(\qq)=\widehat S_{\qq}/\m\widehat S_{\qq}\). Then
+\begin{equation}\label{gen}
+ e(S)\ge e(\widehat S_{\qq})\ge
+ \max\left\{\type F(\qq),
+       \frac{\beta(F(\qq))}{2^{\edim F(\qq)}}\right\}e(R).
+\end{equation}
+At all these primes the completed fiber is a complete intersection
+at equality and is Gorenstein for \(e(S)<2e(R)\). The corresponding
+global implications can fail at equality in every equal and mixed
+characteristic.
+\end{mainthm}
+
+\subsection{The next even total}
+The total rank is at least \(2^d\) by \cite[Theorems 1.7 and 1.9]{VW25},
+\cite[Corollary 2.11]{Ma26} and \cite[Theorem 1.1 and Corollary 1.2]{PW26}.
+At equality \cite[Theorems A and B]{WP26} gives the binomial ranks,
+characterizes the finite-length modules of finite projective dimension
+attaining equality, and establishes Koszul rigidity over Cohen--Macaulay
+rings with counterexamples in dimension two without that assumption.
+The next possibility for the total is \(2^d+2\). For finite-length
+modules, compare the low-dimensional results of Charalambous, Evans
+and Miller \cite{CEM90} over Cohen--Macaulay rings through dimension
+three and Gorenstein rings in dimension four. Our argument also treats complexes with higher
+homology. We use BEH for the individual Buchsbaum--Eisenbud--Horrocks
+inequalities \(b_j\ge\binom dj\) in the class of minimal tiny complexes.
+
+\begin{mainthm}[The next gap and rigidity]\label{D}
+Let \(P\) be minimal and tiny over a Noetherian local ring,
+\(d\ge1\), in any characteristic.
+\begin{enumerate}
+\item The total rank is \(2\sum_i r_i\). All \(r_i\) for \(1\le i\le d\)
+are positive and
+\[
+ (r_{i-1}+1)(r_{i+1}+1)\ge d,\qquad
+ r_2,\ r_{d-1}\ge d-1.
+\]
+If either \((b_0,b_1)\) or \((b_d,b_{d-1})\) equals \((1,d)\),
+then \(b_j=\binom dj\) for all \(j\).
+\item For \(d\ge2\), if \(b_0=b_d=1\), neither \(b_1\) nor \(b_{d-1}\)
+can be \(d+1\). In dimension three a tuple \((1,n,n,1)\) has \(n\) odd.
+\item For total rank \(2^d+2\) the complete list through dimension
+four is
+\[
+\begin{array}{c|c}
+ d& (b_0,\ldots,b_d)\\ \hline
+ 1&(2,2)\\
+ 2&(1,3,2),\ (2,3,1)\\
+ 3,\ 4&\text{none}.
+\end{array}
+\]
+\item For every \(d\ge3\), any such complex of total rank \(2^d+2\)
+violates at least one BEH inequality.
+\item Let \(D\) be a Galois normalization as in
+Section~\ref{sec:square}, with coefficient algebra \(B\) and normalized
+length \(\lambda\). For any tiny \(P\) over \(D\), put
+\(N=H_0(P\otimes_D B)\), \(L=\lambda(N)\), and
+\(2\delta=\sum_j b_j-2^d\). Then
+\begin{equation}\label{stable}
+ \lambda\bigl(\textstyle\bigwedge_B^2 N\bigr)
+  +\sum_{j=1}^d\lambda\bigl(\im(\partial_j\otimes_D N)\bigr)
+       \le \delta L.
+\end{equation}
+For \(\delta=1\) the left side can equal \(L-1\) for unbounded \(L\).
+\item Over a two-dimensional positively graded Noetherian domain with
+algebraically closed degree-zero field, every minimal graded tiny
+complex of total rank four is a graded parameter Koszul complex up to
+a common shift. This fails for domains over general fields and for
+reducible rings over algebraically closed fields. In the
+\(\Z/2\)-graded differential setting, even over \(k[x,y,z]\) a minimal
+free module of rank eight with finite-length homology need not be a
+folded Koszul complex.
+\end{enumerate}
+\end{mainthm}
+
+Thus for a fixed ring of dimension \(d\ge3\), existence at the next
+total is equivalent to existence of a BEH counterexample \emph{at that
+total}. Existence in dimensions \(d\ge5\) remains undecided here. The last part concerns two variants of the Koszul question
+in \cite[Conjecture 1.11]{VW25}. The differential example has
+complete-intersection homology and a non-Koszul differential.
+
+\section{Dutta multiplicity and normalized length}\label{sec:normal}
+
+\subsection{Numerical conventions}
+For a bounded free complex \(X\) exact off the closed point and a finite
+module \(M\), let
+\[
+ \langle X,[M]\rangle=\sum_i(-1)^i\ell_R H_i(X\otimes_R M).
+\]
+Local contractions persist under tensor product. In fact the identity
+in \(H_0\operatorname{Hom}_R(X,X)\) is killed by some \(\m^c\), since
+this module is finite with closed support. Thus multiplication by any
+element of \(\m^c\) is null-homotopic, also after arbitrary base change.
+
+For complete \(R\), use a regular local presentation and the local
+Riemann--Roch isomorphism
+\(\tau:G_0(R)_{\Q}\to\bigoplus_{i=0}^d A_i(R)_{\Q}\)
+to the rational Chow groups. Put
+\[
+ [R]_d=\tau^{-1}\bigl(\tau_d([R])\bigr),\qquad
+ \ci^R(X)=\langle X,[R]_d\rangle
+             =\operatorname{ch}_d(X)\cdot\tau_d([R]).
+\]
+We suppress the superscript when the ring is clear. We use the
+top-term, localization and Koszul formulas for local Riemann--Roch
+\cite[Ch.~18]{Ful98}, \cite[Ch.~12]{Rob98}. In particular the top
+cycle is \(\sum_{\pp\in\Lambda(R)}\ell(R_\pp)[\Spec R/\pp]\), where
+\(\Lambda(R)=\{\pp:\dim R/\pp=d\}\). Consequently
+\begin{equation}\label{assoc}
+\begin{aligned}
+ \ci^R(X)&=\sum_{\pp\in\Lambda(R)}\ell(R_\pp)
+       \ci^{R/\pp}(X\otimes_R R/\pp),\\
+ e(J,R)&=\sum_{\pp\in\Lambda(R)}\ell(R_\pp)e(J(R/\pp),R/\pp).
+\end{aligned}
+\end{equation}
+The second line is ordinary associativity. On a parameter Koszul
+complex \(K(w;R)\), both Euler characteristics give \(e((w),R)\).
+Indeed the Koszul pairing is multiplicity in dimension \(d\), which
+sees only the top cycle. For a complete intersection the class
+\([R]_d\) equals \([R]\), by the regular immersion formula with free
+conormal module. In characteristic \(p>0\) one also has
+\begin{equation}\label{frob}
+ \ci(P)=\lim_{q=p^e\to\infty}q^{-d}\langle P^{(q)},[R]\rangle,
+ \qquad \ci(P^{(q)})=q^d\ci(P)
+\end{equation}
+by \cite[Theorem 12.7.1]{Rob98}. Here \(P^{(q)}\) replaces each matrix
+entry by its \(q\)-th power. The second equality follows by shifting
+the limit.
+
+We use complete flat local extensions with extended maximal ideal to
+enlarge the residue field \cite[Tag 03C3]{Sta26}. To recall the
+completion step, if \(R'\) is the flat extension there and
+\(\m'=\m R'\), its completion \(C\) satisfies
+\(C/\m^a C=R'/(\m')^a\). Indeed a series of corrections of orders
+\(a+j\) can be written in fixed generators of \((\m')^a\) with
+coefficients of orders \(j\). Hence
+\(\gr_{\m C} C=\gr_\m R\otimes_k k'\), where \(k'\) is the enlarged
+field. Completeness and lifting generators of initial ideals give
+Noetherianity, and the local flatness criterion applied modulo each
+power of \(\m\) gives flatness. Composition series show that lengths,
+Hilbert functions of primary ideals and dimension are preserved.
+For the invariance of \(\ci\) see \cite[Lemma 2.1]{Ma26}.
+Minimality survives all local extensions, and a minimal tiny complex
+remains tiny under the extensions and top-dimensional quotients in
+\eqref{assoc}. Indeed the closed fiber has dimension zero, contractions
+persist, and the bottom cokernel remains nonzero modulo the new maximal
+ideal.
+
+\subsection{The coefficient algebra}
+In this subsection let \((D,\n,\kappa)\) be a complete local domain
+of dimension \(d\ge1\), with \(\kappa\) algebraically closed of
+characteristic \(p>0\). Choose a module-finite generically \'etale
+Cohen normalization \(A\subset D\) with the same residue field, of the form
+\[
+ A=\kappa[[x_1,\ldots,x_d]]\quad\text{or}\quad
+ A=W(\kappa)[[x_2,\ldots,x_d]],\quad x_1=p
+\]
+in equal and mixed characteristic, respectively. Use Cohen--Gabber
+in the first case and extend \(p\) to parameters in the second
+\cite[Notation 1.3]{Ma26}. Let \(A_e\) be obtained by adjoining
+compatible \(p^e\)-th roots of the \(x_i\). In characteristic \(p\)
+take \(\Ai=\bigcup_e A_e\), \(B=D^{\mathrm{perf}}\). In mixed
+characteristic put
+\[
+ \Ai=\bigl(\textstyle\bigcup_e A_e\bigr)^\wedge_p,\qquad
+ B=(D\otimes_A\Ai)_{\mathrm{perfd}},
+\]
+where the subscript denotes perfectoidization
+\cite[Theorems 10.9 and 10.11]{BS22}.
+
+We write \(\lambda\) for normalized length on \(\Ai\)-modules killed
+by powers of \(\m_A=(x_1,\ldots,x_d)\). For finitely presented modules
+obtained from \(M_e\) over \(A_e\), this means
+\(p^{-ed}\ell_{A_e}(M_e)\). For finitely generated modules take the
+infimum over finitely presented covers in this category, and for general
+modules the supremum over finitely generated submodules. One can work
+modulo a power of \(p\) in the completed tower. Length is additive on
+short exact sequences \cite[\S2.2]{CLM26}. We say that a map is an
+isomorphism \emph{up to length zero} if its kernel and cokernel have
+length zero. This convention is compatible with kernels, images and
+cokernels in commutative diagrams, by passage to the quotient by the
+Serre subcategory of length-zero modules. Filtered colimits of such
+modules under a common annihilating power still have length zero,
+since each finite set lifts to a single stage.
+
+Here are the normalized-length inputs and their consequences. We give
+the argument for the amplitude bound because later it is needed for
+complexes longer than \(d\).
+
+\begin{lemma}\label{params}
+For parameters \(w_1,\ldots,w_d\) of \(D\), set \(I=(w)B\),
+\(J_a=(w_1^a,\ldots,w_d^a)B\) and \(\mu=e((w),D)\). Then
+\[
+ \lambda(B/J_a)=a^d\mu,\quad
+ \lambda H_i(K(w_1^a,\ldots,w_d^a;B))=0\ (i>0),\quad
+ 0<\lambda(B/\n B)<\infty .
+\]
+For a perfect complex \(X\) with closed support put
+\(h_i(X)=\lambda H_i(X\lotimes_D B)\). If \(X\) is represented by
+free modules in degrees \(0,\ldots,n\), these numbers are finite and
+vanish for \(i>n-d\). In particular, for tiny \(P\),
+\begin{equation}\label{length}
+       L:=\lambda H_0(P_B)=\ci^D(P)>0,\qquad P_B=P\otimes_D B .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The parameter assertions are \cite[Lemma 3.1]{WP26}. More explicitly,
+for any parameters \(y\), in mixed characteristic the degree-zero
+length is \(e((y),D)\) by \cite[Proposition 4.0.14]{CLM26}.
+Positive Koszul homology is almost zero in the almost setting of the
+generically \'etale normalization, hence has length zero by
+\cite[Corollary 4.0.4 and Proposition 4.0.10]{CLM26}.
+In equal characteristic the degree-zero length is the Hilbert--Kunz
+multiplicity of \((y)\) by \cite[Theorem 3.0.7]{CLM26}. To see both
+claims at finite levels, write \(V=\kappa[[y]]\),
+\(V_q=V/(y_1^q,\ldots,y_d^q)\). A generic basis gives a factorization of
+multiplication by some \(0\ne f\in V\) on \(D\) through a finite free
+\(V\)-module. Thus \(f\) kills \(\Tor_i^V(V_q,D)\) for \(i>0\).
+Computing with a fixed finite free resolution of \(D\) over \(V\),
+this Tor is a quotient of cycles \(Z\subset V_q^b\), hence of \(Z/fZ\).
+Now
+\[
+ \ell(Z/fZ)=\ell(0:_Z f)\le b\,\ell(V_q/fV_q)=O(q^{d-1})
+\]
+by the Hilbert polynomial of \(V/fV\) and
+\(\m_V^{d(q-1)+1}\subseteq(y_1^q,\ldots,y_d^q)\).
+These Tor groups are the Koszul homology of \(y_1^q,\ldots,y_d^q\)
+on \(D\). Their Euler characteristic is \(q^d e((y),D)\).
+This gives the degree-zero limit. Every finite subset of positive
+Koszul homology over \(B\) lifts to homology over \(D^{1/q}\) for all
+large \(q\). Its span has length at most the normalized length after
+extension from \(A_e\) of that finite-level homology, hence
+\(q^{-d}O(q^{d-1})\) by the \(q\)-power identification. This proves
+vanishing. Apply the formulas to \(y_j=w_j^a\).
+Tensoring a composition series of \(D/(w)\) and taking images gives
+\[
+ \lambda(B/\n B)\le\mu\le\ell_D(D/(w))\,\lambda(B/\n B).
+\]
+
+Choose \(a\) so large that every \(w_j^a\) acts null-homotopically on
+\(X\). Tensoring with its two-term Koszul complex takes the cone of
+a null-homotopic map. Iterating, \(X_B[d]\) is a homotopy summand of
+\(X_B\otimes_B K(w_1^a,\ldots,w_d^a;B)\), with
+\(X[d]_i=X_{i-d}\). Taking Koszul homology first, only the row of
+degree zero has positive length, and that row ends in degree \(n\).
+This proves the amplitude assertion. The normalized Euler characteristic
+\(\sum_i(-1)^i h_i(X)\) agrees with Dutta multiplicity by
+\cite[Lemma 2.3, Definition 2.4 and Theorem 2.9]{Ma26}. For \(P\)
+it reduces to \(L\), which is positive since \(H_0(P_B)\) surjects
+onto \(B/\n B\).
+\end{proof}
+
+\section{The parameter estimate with unequal orders}\label{sec:blow}
+
+We prove the estimate of \cite[Proposition C]{WP26} in the form needed
+here. The geometric comparison follows \cite[\S2]{Ope26} and
+\cite[\S3]{Ma26}. The reason for working on the blowup is that an
+order condition becomes a choice of twist in each degree. A change of
+twist then contributes a whole interval of Euler characteristics.
+
+\begin{proposition}\label{paramest}
+With \(D,B,I,\mu\) as in Lemma~\ref{params}, assume the entries of
+\(\partial_j\) over \(B\) lie in \(I^{a_j-a_{j-1}}\). Then
+\[
+                (-1)^iD_i(a)>0,\qquad L\ge\mu U_i(a)r_i
+                       \quad(1\le i\le d).
+\]
+\end{proposition}
+
+\subsection{The exceptional layers}
+On \(Y=\Proj(\bigoplus_{s\ge0}I^s)\) write
+\(\LL=I\OO_Y=\OO_Y(1)\) and let \(E\) be its zero divisor. On the
+chart indexed by \(w_h\) the ring is \(B[I/w_h]\subset B[1/w_h]\).
+Thus \(w_h\) is a nonzerodivisor there and generates \(\LL\).
+Twisting by \(\LL^t\) is denoted by \((t)\). The chosen generators
+give a map to \(\PP^{d-1}_{\Z}\), and we use the same letter for a
+bundle there and its pullbacks.
+
+Put \(F=P_B\otimes_B\OO_Y\). Enlarge it to \(G\) with
+\(G_j=F_j(-a_j)\). In the chart bases the \(j\)-th matrix is
+\(w_h^{a_{j-1}-a_j}\partial_j\), regular by hypothesis. The chain
+identities and the gluing hold after inverting \(w_h\), hence on the
+chart. We have \(F\subseteq G\) with equality off \(E\).
+
+We will compute on \(E\) as on projective space over \(B/I\), up to
+length zero. Indeed there is a graded surjection
+\[
+ (B/I)[Z_1,\ldots,Z_d]/(Z_1^a,\ldots,Z_d^a)\longrightarrow
+                         \gr_I(B/J_a).
+\]
+The source has length \(a^d\mu\). The target has the same length by
+Lemma~\ref{params}, since \(I^{d(a-1)+1}\subseteq J_a\).
+Taking \(a>s\) proves in each degree \(s\) that
+\((B/I)[Z_1,\ldots,Z_d]\to\gr_I B\) has kernel of length zero.
+Homogeneous localizations followed by taking a degree are filtered
+colimits. Thus the comparison persists on all intersections of standard
+charts of \(E=\Proj(\gr_I B)\). Tensoring with finite projectives and
+taking the finite \v Cech complexes proves the comparison for the
+cohomology of any bundle \(V(t)\). In particular, for \(s\ge0\),
+\begin{equation}\label{layer}
+ I^s/I^{s+1}\longrightarrow\RG(E,\OO_E(s))
+\end{equation}
+induces isomorphisms up to length zero.
+
+All these cohomology modules have finite length in the normalized
+sense. For line bundles this follows from the projective space formula.
+For \(V\) use a finite resolution by sums of twists on
+\(\PP^{d-1}_{\Z}\). Such a resolution comes from a finite graded
+module over the polynomial ring over \(\Z\), which has finite global
+dimension. A finite graded projective there is graded free by lifting
+a homogeneous basis modulo the variables and using graded Nakayama
+on the cokernel and the split kernel. The sheaf resolution is locally
+split and survives pullback.
+
+\subsection{Recovering the Euler characteristic}
+Write \(\HH_k(U)=H_k(\RG(Y,U))\), so that cohomology in degree \(v\)
+of term \(j\) contributes in degree \(j-v\). For \(U=F\otimes V\)
+or \(G\otimes V\), the inclusion \(U(t+M)\to U(t)\) induces zero on
+all \(\HH_k\) once \(M\) is large, uniformly in \(t\). In fact
+after inverting \(w_h\) we have a contraction. Clearing denominators
+on each chart gives a homotopy to zero of multiplication by \(w_h^c\)
+for one common \(c\), by finite projectivity. On every intersection
+the transition of step \(c\) therefore induces zero on internal
+homology in the \v Cech double complex. It advances the filtration on
+the abutment by at least one step. A composite of \(d\) transitions
+suffices. It follows that \(\HH_k(U(t))\) injects into the
+hyperhomology of \(U(t)/U(t+M)\). This quotient has a filtration
+by \(M\) layers on \(E\). Hence the groups are killed by a power of
+\(I\) and have finite normalized length. Write
+\(\chi_\lambda(U)=\sum_k(-1)^k\lambda\HH_k(U)\).
+
+\begin{lemma}\label{unshift}
+For every such vector bundle \(V\),
+\(\chi_\lambda(F\otimes V)=(\rank V)L\).
+\end{lemma}
+\begin{proof}
+A single thickening loses the information we need, since the
+alternating sum of the \(b_j\) is zero. Instead compare the images
+of the transition maps in the two towers
+\[
+ A_M=P_B/I^M P_B\longrightarrow C_M=\RG(Y,F/F(M)).
+\]
+The arrows are induced by pullback. On each of the \(M\) associated
+graded pieces the map is \eqref{layer} tensored with \(P_B\), so it
+induces isomorphisms up to length zero. This also holds for the
+images on homology from level \(N\) to level \(M\).
+
+For \(M\) and \(N-M\) large, the image on the right is
+\(\HH_k(F)\) inside \(H_k(C_M)\). Injectivity was proved above, and
+the connecting map from level \(N\) factors through
+\(\HH_{k-1}(F(N))\to\HH_{k-1}(F(M))\), which vanishes. The reverse
+containment follows by compatibility.
+
+On the left use first the quotients by \(J_a\). The complexes
+\(T_a=P_B\otimes K(w_1^a,\ldots,w_d^a;B)\) map to
+\(P_B/J_aP_B\) by augmentation, inducing isomorphisms up to length
+zero by Lemma~\ref{params}. For \(b\ge a\) the transitions multiply
+Koszul generator \(j\) by \(w_j^{b-a}\). For large \(a\) the inclusion
+\(P_B\to T_a\) in Koszul degree zero is split up to homotopy, by the
+cone splittings in Lemma~\ref{params} which preserve the target
+summand. On \(T_a/P_B\) filter by positive Koszul degrees. Each graded
+transition multiplies a shift of \(P_B\) by a nonempty product of
+\(w_j^{b-a}\), hence kills homology for \(b-a\) sufficiently large,
+uniformly in \(a\). Composing \(d\) such transitions kills the
+homology map on the quotient. Thus the eventual image at \(J_a\)
+is the copy of \(H_k(P_B)\), up to length zero.
+
+To pass back, fix a large \(a\) and take \(M\ge d(a-1)+1\). The
+map from \(H_k(P_B)\) to \(H_k(A_M)\) is injective up to length zero
+by composition to level \(J_a\). Choose \(a'\ge M\), then \(b'\)
+sufficiently large relative to \(a'\). For \(N\ge d(b'-1)+1\),
+the transition factors through
+\(P_B/J_{b'}P_B\to P_B/J_{a'}P_B\). Its image on homology is thus
+precisely the image of \(H_k(P_B)\) up to length zero. Comparing
+the two towers proves \(\lambda\HH_k(F)=h_k(P)\).
+
+Now \(F(t)/F(t+1)\) has terms \(\OO_E(t)^{b_j}\), so its Euler
+characteristic vanishes. All twists of \(F\) have Euler characteristic
+\(L\). Applying the locally split resolution of \(V\) proves the claim.
+\end{proof}
+
+\subsection{Selecting one tail}
+Let \(B_l=[-a_l,-a_{l-1}-1]\cap\Z\). A layer indexed by \(t\in B_l\)
+occurs in \(G_j/F_j\) exactly when \(j\ge l\). Its coefficient in
+the Euler characteristic is therefore \((-1)^l r_l\).
+Fix \(i\), choose one integer from each \(B_l\) except \(B_i\), and
+write them in order \(u_1>\cdots>u_{d-1}\). Put
+\[
+ p_u(t)=\prod_h(t-u_h),\qquad v_u(t)=\#\{h:u_h>t\}.
+\]
+Multiplication of binary linear forms gives
+\(f:(\PP^1_\Z)^{d-1}\to\PP^{d-1}_\Z\). This map is proper with
+finite geometric fibers by factorization, hence finite. Corresponding
+local rings have equal dimension by going down over the normal target
+and incomparability. Both schemes are regular, so miracle flatness
+gives flatness. Counting orderings of the distinct generic factors in
+characteristic zero gives degree \((d-1)!\). Use the bundle
+\[
+             V_u=f_*\OO(-1-u_1,\ldots,-1-u_{d-1})
+\]
+of \cite[Theorem 6.1]{ES09}, \cite[Lemma 2.6]{Ope26}. Over any base,
+\(V_u(t)\) has cohomology only in degree \(v_u(t)\) with Euler
+characteristic in ranks \(p_u(t)\). Indeed \(f^*\OO(1)\) has degree
+one in each variable, and the cohomology on each line of
+\(\OO(t-1-u_h)\) is free of rank \(|t-u_h|\) in degree zero or one,
+vanishing for \(t=u_h\). Tensor the line calculations and use finite
+base change. For \(d=1\) take the empty tuple, the trivial line bundle
+and \(p_u=1\).
+
+Set \(U=G\otimes V_u\). For \(t\ge0\), at most \(j\) roots can exceed
+\(t-a_j\), whereas for \(t<0\) at least \(j-1\) roots exceed it.
+Hence the terms \(V_u(t-a_j)|_E^{\oplus b_j}\) of the layer
+\(U(t)/U(t+1)\) contribute only in total degrees \(\ge0\) for
+\(t\ge0\) and \(\le1\) for \(t<0\), up to length zero.
+For large \(M\) the vanishing of the twist transitions gives
+\[
+ \HH_{k+1}(U(-M)/U)\twoheadrightarrow\HH_k(U)
+                    \lhook\joinrel\longrightarrow\HH_k(U/U(M)).
+\]
+Filtering both outside groups by layers leaves only \(k=0\) with
+possibly positive length in the middle. Thus Lemma~\ref{unshift}
+and the contributions of \(G/F\) give
+\begin{equation}\label{one}
+ 0\le\chi_\lambda(U)=(d-1)!\,L+
+       \mu\sum_{l=1}^d(-1)^l r_l\sum_{t\in B_l}p_u(t).
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{paramest}]
+Use the positive weights \(\Delta(u)=\prod_{h<k}(u_h-u_k)\) and let
+\(p(t)\) be the weighted mean of \(p_u(t)\). For \(l\ne i\), the
+sum of \(p(t)\) over \(B_l\) is zero. Indeed \(\Delta(u)p_u(t)\) is
+the Vandermonde product on \((t,u_1,\ldots,u_{d-1})\). Exchanging
+\(t\) with the chosen root in \(B_l\) negates this product and
+preserves the summation set. On \(B_i\) every \(p_u\) has sign
+\((-1)^{i-1}\).
+
+There is a unique monic polynomial \(H\) of degree \(d\) with
+\(H(0)=0\) and \(H(t+1)-H(t)=d\,p(t)\), by triangularity of finite
+differences. Its values at \(-a_j\) are zero for \(j<i\) and
+\(c=-d\sum_{t\in B_i}p(t)\) for \(j\ge i\). Lagrange interpolation
+of the leading coefficient gives \(1=cD_i(a)\). This proves the
+sign and turns the average of \eqref{one} into
+\(0\le(d-1)!L-\mu r_i|c|/d\), as required.
+\end{proof}
+
+\section{From parameters to primary ideals}\label{sec:primary}
+
+\subsection{Specialization in characteristic zero}
+We specify the data retained in reduction modulo a prime. The point
+is that replacing a primary ideal by a reduction preserves multiplicity
+but need not preserve the order of a matrix entry.
+
+\begin{lemma}\label{special}
+For a complete equicharacteristic zero ring and data as in
+Theorem~\ref{A}, there are data in positive characteristic with the
+same \(d,b_j,e_j,\ci(P),e(J,R)\) and \(\ell_R H_0(P)\), satisfying
+the same order inclusions. If \(J=\m\), one may take the new ideal
+to be the maximal ideal.
+\end{lemma}
+\begin{proof}
+We use the finite-system specialization of Kurano and Roberts
+\cite[Lemmas 4.1, 4.2, 4.4 and the discussion thereafter]{KR00},
+as in \cite[Remark 2.10]{Ma26} and the proof of
+\cite[Theorem 5.1]{VW25}. Recall the two inputs. For a quotient of
+a complete regular local ring containing a field of characteristic zero,
+the approximation and reduction lemmas preserve dimension and the
+individual finite homology lengths of a specified finite list of
+bounded free complexes. One may retain finitely many polynomial
+identities in their entries and auxiliary elements, with specified
+elements in the maximal ideal. The approximation is first to a
+Henselian algebraic model and then to positive characteristic. The
+length conditions are those of the homology preservation lemmas.
+Polynomial identities are included in the same system at both steps.
+
+Second, Dutta multiplicity is a fixed rational combination of Euler
+characteristics of finitely many universal constructions on \(P\).
+Indeed the Adams identity gives
+\[
+ \big\langle(\psi^2)^u[P],[R]\big\rangle
+    =\sum_{v=0}^d 2^{uv}\operatorname{ch}_v(P)\cdot\tau_v([R])
+                \qquad(0\le u\le d).
+\]
+The Vandermonde matrix with nodes \(2^v\), \(0\le v\le d\),
+is invertible. The Adams expressions are virtual finite free complexes,
+obtained using normalized simplicial squares, with formation commuting
+with change of scalars. In particular the linear combination extracting
+the top coefficient is the same after specialization. These are the
+Adams-operation data in \cite[\S4]{KR00}.
+
+Write \(R=k[[X_1,\ldots,X_u]]/\fa\). Choose generators \(g_l\)
+of \(J\), and a parameter reduction \((z)\subseteq J\) with
+\(J^{c+1}=(z)J^c\). For existence over an infinite field, observe that
+the standard graded algebra \(\bigoplus J^n/\m J^n\) has dimension
+at most \(d\) since its Hilbert function is bounded by
+\(\ell(J^n/J^{n+1})=O(n^{d-1})\). Lift \(d\) linear forms cutting
+it to dimension zero and apply Nakayama in large degree. The resulting
+ideal is primary and has the same multiplicity by the inclusions
+\((z)^n\subseteq J^n\subseteq(z)^{n-c}\) for \(n\ge c\).
+
+In the specialization include \(P\), \(K(z;R)\) and the complexes
+in the Adams expressions. Retain the presentations of the \(g_l\)
+in the images of the \(X_i\), the \(z_i\) in the \(g_l\), and all
+degree \(c+1\) monomials in the \(g_l\) in terms of the \(z_i\)
+times degree \(c\) monomials. Retain a presentation of each entry of
+\(\partial_j\) in degree \(e_j\) monomials in the \(g_l\), with
+coefficients as extra unknowns. If \(J=\m\), use the images of the
+\(X_i\) themselves. These equations, the chain identities and the
+homotopies killing a power of the maximal ideal are finite. In the
+ambient power series ring each equality modulo \(\fa\) is written with
+coefficients of its fixed generators. The finite nonzero zeroth
+Koszul length ensures that the specialized \(z_i\) still form parameters.
+The reduction equality therefore gives the required primary ideal,
+and the preserved Koszul Euler characteristic gives its multiplicity.
+The other preserved lengths and the Adams formula prove the remaining
+assertions. Completion at the end preserves these data.
+\end{proof}
+
+\subsection{Two ways to increase the orders}
+\begin{proof}[Proof of Theorem~\ref{A}]
+By Lemma~\ref{special} we may assume positive residue characteristic.
+Enlarge the residue field to its algebraic closure, complete and apply
+\eqref{assoc}. It suffices to work on a complete domain \(D\) as in
+Lemma~\ref{params}. Denote the extended ideal again by \(J\).
+Choose a parameter reduction \((z)\) as above with reduction number
+at most \(c\). We use
+\[
+           D_i(sa)=s^{-d}D_i(a),\qquad U_i(sa)=s^d U_i(a).
+\]
+
+If \(D\) has characteristic \(p\), take \(q=p^e>c\). The entries of
+the \(j\)-th matrix of \(P^{(q)}\) belong to
+\[
+ (J^{e_j})^{[q]}\subseteq J^{q e_j}
+      =(z)^{q e_j-c}J^c\subseteq(z)^{(q-c)e_j}.
+\]
+Here \(H^{[q]}\) denotes the ideal of \(q\)-th powers of elements
+of \(H\). Frobenius preserves contractions away from the closed point
+and preserves minimality. By \eqref{frob}, \eqref{length} and
+Proposition~\ref{paramest} with shifts \((q-c)a\),
+\[
+ q^d\ci(P)\ge (q-c)^d U_i(a)r_i e(J,D).
+\]
+Division by \(q^d\) and passage to the limit give \eqref{Aine}.
+
+In mixed characteristic fix \(A\) as above. For an integer \(q\ge d\)
+adjoin \(w_j=z_j^{1/q}\) in an algebraic closure of the fraction
+field, obtaining \(D'=D[w_1,\ldots,w_d]\). Every finite domain
+extension here is complete local since a finite algebra over a complete
+local ring is a product of complete local rings. Its residue field is
+\(\kappa\). The ideal \(K=(w)D'\) is primary, and \(JD'\) is integral
+over \(K^q\) since \((z)D'\subseteq K^q\). Put \(s=q-d+1\).
+The integral-extension Brian\c con--Skoda theorem
+\cite[Proposition 4.11]{MMRS26}, applied to the reduced ring \(D'\)
+with \(p\) in its maximal ideal, gives
+\[
+ JD'\subseteq\overline{K^{d+s-1}}\subseteq K^s\widehat{T}\cap D',
+                 \qquad T=(D')^+,
+\]
+where \(T\) is the absolute integral closure and the completion is
+\(p\)-adic. As in \cite[\S7.2]{WP26}, choose \(N\) with \(p^N\in K^s\).
+Projection of the coefficient expressions to \(T/p^NT\) and lifting
+the coefficients to \(T\) leave errors in \(p^NT\subseteq K^sT\).
+This proves \(J\subseteq K^sT\) without any closedness assumption on
+ideals of \(T\).
+
+Adjoin the finitely many coefficients expressing generators of \(J\)
+in degree \(s\) monomials in \(w\). This gives a finite domain
+\(D_q\supseteq D'\) with \(JD_q\subseteq(w)^sD_q\). Write
+\(n_q=[\Frac D_q:\Frac D]\). The finite map is generically \'etale
+in characteristic zero. The rank formula for multiplicity and the
+parameter power rule give
+\[
+ q^d e((w),D_q)=e((z),D_q)=n_q e(J,D).
+\]
+Indeed a free submodule of \(D_q\) of rank \(n_q\) has lower-dimensional
+cokernel, and the residue fields agree. Similarly, for \(P_q=P\otimes_D D_q\),
+\(\ci^{D_q}(P_q)=n_q\ci^D(P)\) by the projection formula on the top
+cycle. In terms of normalized lengths this is precisely the comparison
+of \cite[Lemmas 2.3, 2.6 and Theorem 2.9]{Ma26} with the same tower
+over \(A\). The new orders are \(s e_j\), so
+\[
+ n_q\ci(P)\ge \frac{n_q}{q^d}e(J,D)\,(q-d+1)^d U_i(a)r_i .
+\]
+Cancel \(n_q\) before letting \(q\) tend to infinity. This proves
+\eqref{Aine}, including residue characteristic two.
+
+For arbitrary orders, add the two bounds
+\(r_i e(J,R)\le d!|D_i(a)|\ci(P)\) at \(i=j,j+1\) to get the
+stated individual bound. For \(a_j=js\) the alternating binomial
+identity gives
+\[
+ D_i(a)=\frac1{d!s^d}\sum_{j=i}^d(-1)^j\binom dj
+       =\frac{(-1)^i}{d!s^d}\binom{d-1}{i-1}.
+\]
+Adding the estimates on \(r_j,r_{j+1}\) yields the term estimate by
+Pascal's identity, using zero at the missing endpoints. Summing the
+term estimates gives the total. Take \(s=1\), \(J=J(P)\) and use
+monotonicity of multiplicity under inclusion.
+\end{proof}
+
+\subsection{Simultaneous sharpness}
+For \(K(w_1^s,\ldots,w_d^s;R)\) take \(J=(w)\) and \(e_j=s\).
+The tails are \(\binom{d-1}{i-1}\) and \(\ci=s^d e((w),R)\).
+This also gives equality for \(J(P)=(w_1^s,\ldots,w_d^s)\) with
+unit orders. In general replacing \(J(P)\) by \(\m\) can lose equality.
+
+For the unequal gaps take a finite-length graded module with a pure
+resolution of type \(a\) over a polynomial ring in \(d\) variables,
+localized and completed at the homogeneous maximal ideal. The same
+argument works for a filtered resolution over a regular local ring
+whose associated graded resolution is pure of this type. Here purity
+uses the degree shifts, including exactness of the graded resolution.
+The entries have the required orders in \(\m\). If \(H(z)\) is the
+Hilbert series of the graded module, then
+\[
+                \sum_j(-1)^j b_j z^{a_j}=(1-z)^dH(z).
+\]
+Apply \((z\,d/dz)^v\) at \(1\). The moments vanish for \(v<d\)
+and the \(d\)-th is \((-1)^d d!H(1)\). Interpolating the monomials
+of degrees \(0,\ldots,d\) gives the Herzog--K\"uhl formula \cite{HK84}
+\[
+ b_j=\frac{d!H(1)}{\prod_{l\ne j}|a_l-a_j|},\qquad
+ r_i=d!H(1)|D_i(a)|.
+\]
+Since \(e(R)=1\) and \(\ci(P)=H(1)=\ell H_0(P)\), all inequalities
+\eqref{Aine} are equalities. For example the resolution of
+\(R/\m^2\) in dimension two has shifts \((0,2,3)\), tails \((1,2)\)
+and both bounds give \(3\).
+
+\section{Length of the bottom cokernel}\label{sec:hk}
+
+The two uses of multiplicity in the length bound are different.
+Parameters measure the length on the blowup, whereas a composition
+factor of the cokernel costs at most the normalized length of the
+residue field.
+
+\subsection{The comparison on a domain}
+Keep \(D,B,\lambda\) as in Lemma~\ref{params}. Put
+\(\eta(D)=\lambda(B/\n B)\). A parameter reduction of \(\n\)
+and Lemma~\ref{params} give \(0<\eta(D)\le e(D)\).
+In equal characteristic \(\eta(D)=\ehk(D)\) by
+\cite[Theorem 3.0.7]{CLM26}, and in mixed characteristic it is the
+perfectoid Hilbert--Kunz multiplicity for the chosen tower
+\cite[\S4]{CLM26}. For \(M=H_0(P)\), right exactness gives
+\(H_0(P_B)=M\otimes_D B\). The images in this tensor product of a
+composition series of \(M\) have successive quotients which are
+quotients of \(B/\n B\). Thus
+\begin{equation}\label{cost}
+ e(D)U_i(a)r_i\le\ci(P)=\lambda(M\otimes_D B)
+                         \le\ell_D(M)\,\eta(D).
+\end{equation}
+The first inequality uses Theorem~\ref{A} with \(J=\n\).
+
+\subsection{Residue fields and the perfectoid factor}
+Here we spell out the convention for a complete domain \(R\) whose
+residue field \(k\) of characteristic \(p\) need not be algebraically
+closed. Pass to a complete flat extension \(C\) with maximal ideal
+\(\m C\) and residue field \(\overline k\), and form
+\begin{equation}\label{costsum}
+         \eta_C(R)=\sum_{\pp\in\Lambda(C)}
+             \ell(C_\pp)\,\eta(C/\pp).
+\end{equation}
+This number is positive and at most \(e(R)\) by \eqref{assoc}. In
+characteristic \(p\) it is the ordinary
+\(\ehk(R)=\lim_{q=p^e\to\infty}\ell(R/\m^{[q]})/q^d\). Indeed each colength
+is preserved and the limit satisfies the associativity formula for
+Hilbert--Kunz multiplicity \cite[Proposition 2]{Sei89}.
+In mixed characteristic with imperfect residue field we use
+\eqref{costsum} for the indicated extension and normalizations. The
+inequality holds for every such choice. We make no assertion of
+independence of the perfectoid tower. With perfect residue field one
+can use the original normalized length on \(R\) itself, as we now verify.
+
+\begin{lemma}\label{perfect}
+Suppose \(R\) is a complete mixed-characteristic domain with perfect
+residue field \(k\). Fix \(A=W(k)[[x_2,\ldots,x_d]]\subset R\) as
+above, and write \(B_R=(R\otimes_A\Ai)_{\mathrm{perfd}}\). With
+\(A'=W(\overline k)[[x_2,\ldots,x_d]]\),
+\(C=R\otimes_A A'\) and the induced normalizations,
+\[
+                  \eta_C(R)=\lambda(B_R/\m B_R).
+\]
+\end{lemma}
+\begin{proof}
+The extension \(A\to A'\) is flat local by the regular parameter
+criterion. The finite \(A'\)-algebra \(C\) is complete local since
+\(C/\m C=\overline k\) and \(\m_A R\) is \(\m\)-primary.
+It is torsion-free over \(A'\), by tensoring an embedding of \(R\)
+in a finite free \(A\)-module. It is generically \'etale, hence reduced,
+with all minimal primes of dimension \(d\). Each component is finite
+and generically \'etale over \(A'\). In particular all the weights
+in \eqref{costsum} are one.
+
+Use the same parameter roots in the two towers. Modulo \(p^a\) the
+map \(\Ai\to A'_\infty\) is flat, since at each level
+\(A'_e=A_e\otimes_A A'\), by the monic root presentations. For
+modules killed by a power of \(\m_A\) and by \(p\), this base
+change preserves normalized length. For a finitely presented module
+this follows at a finite level by the equality of colengths. For a
+cyclic module write its defining ideal as the union of finitely
+generated subideals containing a fixed annihilating power of
+\(\m_A\) and \(p\). The length is the infimum of the corresponding
+colengths, by additivity and the supremum rule for the kernel in the
+fixed finite-length cover. These subideals after extension are cofinal
+for computing the same infimum. Filter a finitely generated module by
+cyclic quotients, then take the supremum for arbitrary modules, using
+flatness and the fact that any finite set of tensors involves finitely
+many elements of the original module.
+
+Write \(B_C=(C\otimes_{A'} A'_\infty)_{\mathrm{perfd}}\).
+The symmetric monoidality of perfectoidization
+\cite[Proposition 8.13]{BS22} gives
+\(B_C\simeq B_R\widehat\otimes^{\mathbf L}_{\Ai} A'_\infty\).
+Indeed the two tower rings are already perfectoid, and on the input
+side the completed derived base change is the ordinary finite
+algebra \(C\otimes_{A'}A'_\infty\). This follows modulo each \(p^a\)
+by flatness, since \(R\otimes_A\Ai\) and its base change are
+\(p\)-torsion-free and \(p\)-adically complete as follows. Resolve the finite modules over the
+regular base by bounded finite free complexes and extend to the tower,
+which is flat (before completion it is a union of finite free stages,
+and completion is flat over the Noetherian base). The resulting
+complexes are derived \(p\)-complete termwise, and flatness preserves
+the injectivity of \(p\) on the modules. Ordinary completeness follows.
+All perfectoidizations here are discrete by
+\cite[Theorem 10.11]{BS22}. Taking degree zero after derived reduction
+modulo \(p\), then quotienting by \(\m\), identifies \(B_C/\m B_C\)
+with the flat scalar extension of \(B_R/\m B_R\) modulo \(p\).
+
+Finally choose \(0\ne g\in A'\) such that the map
+\(C\to\prod_{\pp\in\Lambda(C)}C/\pp\) is an isomorphism after
+inverting \(g\), and such that all the algebras are \'etale there.
+After tensoring with \(A'_\infty\) this finite map is still an
+isomorphism away from \(g\). By excision
+\cite[Corollary 8.12]{BS22} its perfectoidization has kernel and
+cokernel killed by
+\(\ker(A'_\infty\to(A'_\infty/g)_{\mathrm{perfd}})\).
+Indeed the two lower corners of the excision square are
+perfectoidizations modulo \(g\), on which this ideal acts by zero.
+The ideals and quotients in that square are derived \(p\)-complete
+by flat extension of finite modules over \(A'\). For the induced map
+modulo \(\m\) the cokernel is still killed by this ideal. It therefore
+has normalized length zero by \cite[Proposition 4.0.10]{CLM26}.
+For the kernel, write \(W\) for the original cokernel, factor
+the map through its
+image and use the Tor sequence for reduction modulo \(\m\).
+The kernel is an extension of subquotients of the original kernel
+and of \(\Tor_1^C(C/\m C,W)\), each killed by the indicated ideal
+and, after reduction, by \(\m\). Perfectoidization respects finite
+products by the idempotent decomposition. Additivity now identifies
+the length over \(B_C\) with the sum of the component lengths.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{B}]
+Complete \(R\), preserving the bottom length and the matrix orders.
+If the residue characteristic is zero use Lemma~\ref{special}.
+In positive residue characteristic pass to \(C\) as above. On each
+top component \(D=C/\pp\), the bottom cokernel is a quotient of
+\(H_0(P)\otimes_R C\), hence its length is at most \(l\). The order
+conditions are unchanged. Multiply \eqref{cost} on each component by
+\(\ell(C_\pp)\) and sum. We obtain
+\[
+                    e(R)U_i(a)r_i\le l\,\eta_C(R)\le l\,e(R).
+\]
+This proves the universal assertion and, with the conventions just
+verified, the stronger domain assertion. Adding adjacent estimates
+and summing proves the other bounds. The constants are attained over
+regular local rings by the examples at the end of
+Section~\ref{sec:primary}, where both multiplicities equal one.
+\end{proof}
+
+\begin{proof}[Proof of Corollary B.1]
+Cancel unit entries by elementary basis changes, splitting off
+two-term identity complexes. In the resulting minimal complex
+\(b_0=1\) by Nakayama and \(\im\partial_1=\m\). Thus
+\[
+               d\le\edim R\le b_1\le d\,\ell_R(k)=d .
+\]
+This gives regularity. Over a Cohen--Macaulay ring a tiny complex is
+exact in positive degrees by the acyclicity argument in
+Lemma~\ref{acyclic} below, with the ring itself as coefficient algebra.
+Uniqueness of minimal resolutions of \(k\) gives the assertion.
+For \(d=0\), the bottom free module is already \(k\), so \(R=k\).
+\end{proof}
+
+\section{Flat maps and the closed fiber}\label{sec:flat}
+
+We prove Theorem~\ref{C}. For a map with Cohen--Macaulay closed
+fiber, two dimensions enter the construction.
+The dimension \(m\) of the target governs the Koszul complex computing
+its multiplicity. The codimension \(h\) of the fiber governs the
+resolution to which we apply that complex.
+
+\subsection{Reductions preserving the coefficients}
+Write \(n=\dim R\), so that \(m=n+t\) by flatness. Complete both
+rings. The resulting map is flat by the local criterion, since its
+reductions modulo the powers of the source maximal ideal are flat
+by flatness of \(R\to S\) and of \(S\to\widehat S\). Multiplicities
+are unchanged and the fiber becomes \(\widehat F\).
+Enlarge the residue field of the target to its algebraic closure by
+a complete flat extension with extended maximal ideal. This induces
+a flat extension of the fiber with extended maximal ideal. Dimension
+and embedding dimension are preserved, as is Cohen--Macaulayness by
+the depth formula. Koszul homology on minimal generators commutes with
+the flat extension, so the \(\beta_v\) are unchanged. The type of a
+Cohen--Macaulay fiber is \(\beta_h\), as will also follow from the
+Artinian reduction below. The complete-intersection property is
+detected by \(\beta_1=h\), taking \(\beta_1=0\) if \(h=0\).
+Indeed \(\beta_1\) counts generators of the kernel of the minimal
+presentation, and a height \(h\) ideal generated by \(h\) elements
+in a regular local ring is generated by a regular sequence. Thus
+all the conclusions descend.
+
+Use \(R,S\) again for these rings. For \(\qq\in\Lambda(S)\) put
+\(\pp=\qq\cap R\). Going down makes \(\pp\) minimal and
+\[
+ m\le\dim S/\pp S=\dim R/\pp+t\le n+t=m.
+\]
+Conversely, for \(\pp\in\Lambda(R)\), each top component of
+\(S/\pp S\) is a top component of \(S\) and contracts to \(\pp\).
+Tensor a composition series of \(R_\pp\) with \(S_\qq\) to obtain
+\(\ell(S_\qq)=\ell(R_\pp)\ell((S/\pp S)_\qq)\). Hence
+\[
+ e(S)=\sum_{\pp\in\Lambda(R)}\ell(R_\pp)e(S/\pp S),\qquad
+ e(R)=\sum_{\pp\in\Lambda(R)}\ell(R_\pp)e(R/\pp).
+\]
+Every quotient map \(R/\pp\to S/\pp S\) has the same closed fiber
+and target dimension. To prove \eqref{lech} it suffices to assume
+that \(R\) is a complete domain. If \(m+h=0\) the fiber is a field,
+and the length formula for flat local maps of Artinian rings gives
+\(e(S)=e(R)\). In what follows let \(m+h>0\).
+
+\subsection{A minimal factorization}
+Take a Cohen factorization \(R\to T\twoheadrightarrow S=T/J\)
+\cite[Theorem 1.1]{AFH94}. Thus \(T\) is complete, \(R\to T\) is
+flat local and \(Q=T/\m T\) is regular local. We may arrange that
+\(Q\to F\) is minimal. Indeed choose elements of \(J\) whose images
+give a basis of the kernel on cotangent spaces of \(Q\to F\).
+They give part of a regular system of parameters of \(Q\). A regular
+sequence in the closed fiber lifts to a regular sequence in \(T\)
+with quotient flat over \(R\), by the local flatness criterion applied
+successively to multiplication by each lift. Quotienting by these
+elements gives the claimed factorization. In particular
+\[
+                 \dim Q=t+h,\quad \dim T=m+h=d,\quad e(T)=e(R).
+\]
+For the multiplicity identity, lift parameters \(Y_1,\ldots,Y_{t+h}\)
+minimally generating the maximal ideal of \(Q\). Modulo \(\m^aT\)
+the lifts form a regular sequence, since the same flat lifting
+argument works over \(R/\m^a\). To see the Hilbert functions directly,
+write \(\mathfrak t=\m T+(Y)\). In
+\(\m^jT/\m^{j+1}T\cong(\m^j/\m^{j+1})\otimes_k Q\) the image
+of \(\m^jT\cap\mathfrak t^N\), for \(j<N\), is precisely the
+submodule generated by \((Y)^{N-j}\). In fact,
+\(T/(Y)^b\) is \(R\)-flat for every \(b\), by the filtration with
+free \(T/(Y)\)-layers. Thus
+\(\m^jT\cap(Y)^b=\m^j(Y)^b\). In the expansion of
+\(\mathfrak t^N\) the terms of \(\m\)-degree less than \(j\) lie in
+\((Y)^{N-j+1}\), giving the assertion. Filtering \(T/\mathfrak t^N\)
+now multiplies the associated graded Hilbert series of \(R\) by
+\((1-z)^{-(t+h)}\), preserving multiplicity.
+
+Let \(P\) be a minimal free resolution of \(S\) over \(T\).
+The terms are \(R\)-flat, and \(S\) is \(R\)-flat, so
+\(P\otimes_T Q=P\otimes_R k\) is a minimal \(Q\)-resolution of \(F\).
+By Auslander--Buchsbaum its length is \(t+h-\depth F=h\).
+Minimality therefore gives \(P_v=T^{\beta_v}\), zero for \(v>h\).
+The image of \(J\) in \(Q\) has height \(h\) and contains a regular
+sequence of length \(h\). Lifting it inside \(J\) proves that every
+prime containing \(J\) has height at least \(h\).
+
+\subsection{The top-cycle calculation}
+Choose \(z_1,\ldots,z_m\in\mathfrak t\) mapping to a reduction of
+\(\n\) generated by parameters, allowing the empty sequence. Set
+\[
+                         X=K(z;T)\otimes_T P .
+\]
+It is minimal, has length \(m+h=d\), and is quasi-isomorphic to
+\(K(z;S)\). Thus it is tiny and has exactly the \(b_j\) of
+Theorem~\ref{C}. We show
+\begin{equation}\label{compare}
+                   \ci^T(X)=\langle X,[T]\rangle=e(S).
+\end{equation}
+Following \cite[Proposition 8.3]{IMW22} define
+\(P\cap[M]=\sum_v(-1)^v[H_v(P\otimes_T M)]\) in \(G_0(S)\).
+The groups are annihilated by \(J\), since each element of \(J\)
+acts null-homotopically on the resolution \(P\). The long exact
+sequence gives additivity. Denote by \(e_m\) the multiplicity in
+dimension \(m\) on \(G_0(S)\), zero on modules of smaller dimension.
+Taking \(P\)-homology first and applying the Koszul multiplicity
+formula gives
+\[
+              \langle X,\alpha\rangle=e_m(P\cap\alpha)
+                         \quad(\alpha\in G_0(T)_\Q).
+\]
+Here the reduction of \(\n\) computes \(e_m\) on every finite
+\(S\)-module. In particular the ordinary value is \(e_m([S])=e(S)\).
+
+By associativity \(e_m\) depends only on localization at top primes
+of \(S\). For such a prime with inverse image \(\pp\) in \(T\) one
+has \(\dim T/\pp=m\), so \(\htp\pp\le d-m=h\). The lifted regular
+sequence gives the reverse inequality. Also \(\pp\cap R=0\) by flatness
+of \(R\to S\) and minimality on \(S\). The fibers of the flat map
+\(R\to T\) are locally complete intersections by Taba\^a's theorem
+\cite[Th\'eor\`eme 2]{Tab84} in the form used in
+\cite[Proposition 8.3]{IMW22}. Here both rings are complete and
+the closed fiber is regular. Thus \(T_\pp\), a local ring of the
+generic fiber, is a complete intersection. Localization in
+Riemann--Roch lowers the dimension grading by \(\dim T/\pp=m\),
+using the same regular ambient ring localized at the inverse image
+of \(\pp\). Consequently
+\[
+                    ([T]_d)_\pp=[T_\pp]_h=[T_\pp].
+\]
+The two classes have equal images under \(P\cap-\) at all the required
+primes. This proves \eqref{compare}. Apply Theorem~\ref{A} over \(T\)
+with \(J\) there taken to be \(\mathfrak t\) and all orders one.
+Since \(e(T)=e(R)\), this is \eqref{lech}.
+
+The use of a minimal presentation retains the strongest of these tail
+estimates. For instance, introducing a redundant regular variable
+multiplies the rank polynomial by \(1+z\). Formula \eqref{tails}
+shows that each new tail is \(r_i+r_{i-1}\) with zero outside the
+old range. Division by \(\binom{d}{i-1}\) makes this a weighted
+average of the old normalized tails by Pascal's identity. The
+normalized total and the last rank are unchanged.
+
+\subsection{Type, equality and the small-codimension gap}
+Summation of the term inequalities gives
+\(2^d e(S)\ge 2^m\beta(F)e(R)\). The last term gives
+\(e(S)\ge\beta_h e(R)\). We recall why the two right sides have
+the claimed interpretation. Over the infinite residue field choose
+\(t\) elements in \(Q\) which form part of a regular system of
+parameters and whose images form parameters on \(F\). At each step
+avoid the finitely many top primes of the current quotient and the
+span of the previous linear parts. The excluded subspaces of the
+cotangent space are proper by Nakayama. Cohen--Macaulayness makes
+the images a regular sequence. Write \(Q_0,F_0\) for the two
+quotients by the sequence. The minimal resolution descends to a
+minimal resolution of the Artinian ring \(F_0\) over the regular ring
+\(Q_0\) of dimension \(h\), with unchanged ranks. Indeed higher Tor
+vanishes by the regular sequence test. The top Koszul homology on
+a regular system of parameters of \(Q_0\) is the socle of \(F_0\).
+Its dimension is the Cohen--Macaulay type of \(F\), equivalently
+\(\dim_\kappa\Ext^t_F(\kappa,F)\) by change of rings.
+
+If \(h=0\), \(F\) is regular and \(\beta(F)=1\). Otherwise the total
+rank bound \cite[Corollary 1.2]{PW26} gives \(\beta(F)\ge2^h\).
+At \(e(S)=e(R)\) equality follows. By \cite[Theorem A]{WP26} the
+quotient \(F_0\) is defined by a regular sequence and
+\(\beta_1=h\), so the same generator criterion gives the conclusion
+for \(F\). The first Betti estimate also proves rigidity directly. When \(d>0\), it reads
+\[
+                   \frac{e(S)}{e(R)}\ge\frac{m+\beta_1}{m+h}.
+\]
+Equality of multiplicities therefore forces \(\beta_1\le h\), while
+the height theorem gives the opposite inequality.
+A ratio less than two forces type one, which characterizes
+Gorenstein rings among Cohen--Macaulay rings.
+
+For a non-complete-intersection fiber of type at least two the
+stronger factor two already holds. For type one the resolution over
+\(Q_0\) has symmetric ranks because its reversed dual resolves
+\(\Ext^h_{Q_0}(F_0,Q_0)\cong F_0\) by Artinian Gorenstein duality.
+In codimensions one and two the ranks are therefore \((1,1)\) and
+\((1,2,1)\), forcing a complete intersection. For \(h=3\) the ranks
+are \((1,u,u,1)\) with \(u>3\), and \(u\) is odd by
+Theorem~\ref{D}(2), proved independently in Section~\ref{sec:end}.
+Thus the total is at least \(12\). For \(h=4\) the alternating sum
+gives \((1,u,2u-2,u,1)\), where \(u>4\) and the same theorem excludes
+\(u=5\). The total is at least \(24\). Division by \(2^h\) gives
+the factor \(3/2\) in both cases.
+
+\subsection{Arbitrary fibers}
+For the prime \(\qq\) of \eqref{gen} the flat local map
+\(\widehat R\to\widehat S_\qq\) has Artinian fiber \(F(\qq)\).
+Thus \(\dim\widehat S_\qq=n\) and
+\(\dim\widehat S_\qq+\dim\widehat S/\qq=m\).
+For each minimal prime \(\pp\subseteq\qq\) contributing to the
+associativity formula at \(\qq\), the complete domain
+\(V=\widehat S/\pp\) has dimension \(m\), by catenarity and
+\(\dim V_\qq=n\). Nagata's localization inequality
+\cite[(40.1)]{Nag62} gives \(e(V_\qq)\le e(V)\).
+The weights are the same at both levels and the other summands
+of \(e(\widehat S)\) are nonnegative. Therefore
+\(e(\widehat S_\qq)\le e(S)\). The Cohen--Macaulay case applied to
+this localized map proves \eqref{gen} and both rigidity assertions.
+
+To see why the conclusion must be localized, take \(R=k[[t]]\)
+for any field \(k\), or \(R=\Z_p\) for any prime \(p\), and put
+\[
+                      S=R[[x,y]]/(x^2,xy).
+\]
+As an \(R\)-module it is \(R[[y]]\oplus Rx\), torsion-free over a
+discrete valuation ring and hence flat. For a uniformizer \(\pi\)
+the degree \(j\ge1\) initial monomials are
+\(\pi^a y^{j-a}\) for \(0\le a\le j\) and \(\pi^{j-1}x\),
+linearly independent by the decomposition. Hence
+\[
+ \ell(S/\n^N)=1+\sum_{j=1}^{N-1}(j+2)=(N^2+3N-2)/2.
+\]
+Thus \(e(S)=1=e(R)\). In the one-dimensional closed fiber the
+nonzero class of \(x\) is killed by the maximal ideal. The fiber
+has depth zero, whereas at its minimal prime \((x)\) it is a field.
+This completes the proof of Theorem~\ref{C}. \hfill\(\square\)
+
+\section{End ranks over arbitrary local rings}\label{sec:end}
+
+The classical obstructions of Kunz \cite{Kun74} and Buchsbaum and
+Eisenbud \cite{BE77} concern resolutions. A tiny complex need not
+resolve its bottom cokernel. We pass to an algebra on which both
+the complex and its dual become resolutions, while every matrix
+entry of a minimal differential remains a nonunit. The algebra may
+be non-Noetherian, so we give the two resolution arguments explicitly.
+
+\subsection{Acyclicity and the two ends}
+As in Section~\ref{sec:normal}, complete, enlarge the residue field
+to an algebraically closed field and pass to a top-dimensional domain
+\(D\) with maximal ideal \(\n\). This step uses no restriction on
+the characteristic. Minimality, tininess and ranks persist. Choose a
+balanced big Cohen--Macaulay \(D\)-algebra, by the existence theorem
+of Hochster--Huneke and Andr\'e \cite{HH92,And20}. Localize at a
+maximal ideal above \(\n\), obtaining \((C,\M)\) with residue field
+\(l\). Such an ideal exists since the extended maximal ideal is
+proper. Each system of parameters of \(D\) stays regular on \(C\)
+because injectivity localizes and the successive quotients stay
+nonzero, all parameters being in \(\M\).
+
+\begin{lemma}\label{acyclic}
+Let \(C\) be any balanced big Cohen--Macaulay algebra over a
+Noetherian local ring \(D\) of dimension \(d\). For a tiny complex
+over \(D\), \(H_i(P\otimes_D C)=0\) for \(i>0\).
+\end{lemma}
+\begin{proof}
+Use \v Cech cohomology \(H^j_\n\) on fixed parameters of \(D\).
+It vanishes on \(C\) for \(j<d\), since it is the direct limit of
+cochain Koszul cohomology on the positive powers of these parameters,
+all regular sequences on \(C\). Each homology of \(P_C\) is killed
+by a power of \(\n\) by the homotopies of Section~\ref{sec:normal},
+so is its own \(H^0_\n\). Write \(U_i=\coker(\partial_{i+1}\otimes C)\)
+with \(U_d=P_d\otimes C\). Descend from \(i=d\) with the hypothesis
+\(H^j_\n(U_i)=0\) for \(j<i\). For \(i>0\), the inclusion
+\(H_i(P_C)\subseteq U_i\) forces \(H_i(P_C)=0\). The exact sequence
+\[
+              0\to U_i\to P_{i-1}\otimes C\to U_{i-1}\to0
+\]
+then proves the hypothesis at \(i-1\). This argument uses only the
+long exact sequence of the \v Cech complexes of localizations.
+\end{proof}
+
+Generic exactness gives \(\sum_j b_j=2\sum_i r_i\), so \(2^d+1\)
+is impossible. Each \(r_i\) is positive. Indeed if \(r_i=0\), the
+matrix is zero over the fraction field and hence over \(D\). The
+bottom truncation would have finite-length homology with nonzero
+\(H_0\) and length \(i-1<d\), contradicting the New Intersection
+Theorem. For each \(i\), the \(r_i\)-minor ideal of \(\partial_i\)
+is proper by minimality and is the unit ideal off \(\n\) by split
+exactness. The determinantal height bound gives
+\[
+ d\le(b_{i-1}-r_i+1)(b_i-r_i+1)=(r_{i-1}+1)(r_{i+1}+1).
+\]
+At the ends this is \(r_2,r_{d-1}\ge d-1\).
+
+If \((b_0,b_1)=(1,d)\), the first row consists of parameters \(x\)
+since its cokernel has finite length. Both \(P_C\) and \(K(x;C)\)
+resolve \(C/(x)C\) by Lemma~\ref{acyclic} and regularity. Comparison
+of free resolutions gives a homotopy equivalence. On tensoring with
+\(l\) both differentials vanish, so the ranks agree in each degree.
+Apply this also to the reversed dual. This proves Theorem~\ref{D}(1).
+
+\subsection{The almost complete intersection obstruction}
+Suppose \(b_0=b_d=1\) and set \(U=P_C\). Let \(I\) and \(J\) be the
+ideals of entries of its first and last matrices. The lemma applied
+to \(P\) and \(P^\vee\) gives free resolutions of \(C/I\) and \(C/J\).
+Multiplication by each element of \(I\) is null-homotopic on \(U\),
+by comparison of lifts of the zero map on \(C/I\). Dualizing shows
+\(I\subseteq J\). Double duality gives the reverse containment. Hence
+\begin{equation}\label{dual}
+ I=J,\qquad \Ext^d_C(C/I,C)\cong C/I .
+\end{equation}
+The first row minimally generates \(I\) even over \(C\), since the
+kernel of \(U_1\to I\) is \(\im\partial_2\subseteq\M U_1\).
+In particular no generator becomes redundant upon passing to \(D\).
+
+Suppose \(b_1=d+1\). Make an invertible basis change over \(D\)
+so that the first row is \(x_1,\ldots,x_d,y\) with \(x\) a system
+of parameters. To do so choose successively a linear combination
+avoiding the top primes of the preceding quotient and independent
+of the previous choices modulo \(\n\) times the row ideal. The
+primary row ideal has proper image subspaces for these exclusions
+by Nakayama, and the residue field is infinite. Complete the resulting
+independent vectors to a basis. Put \(A_0=C/(x)C\), and denote
+images there by bars. Since \(x\) is regular, its Koszul resolution
+gives \(\Ext^j_C(A_0,C)=0\) for \(j\ne d\) and \(A_0\) for \(j=d\).
+Change of rings therefore gives
+\[
+ (0:_{A_0}\bar y)=\operatorname{Hom}_{A_0}(C/I,A_0)
+                 \cong\Ext_C^d(C/I,C)\cong C/I .
+\]
+Indeed the change-of-rings spectral sequence has just the one row.
+Choose \(\bar z\) corresponding to \(1\) and write
+\(yz=\sum_i c_i x_i\). For \(K=K(x,y;C)\),
+\[
+ H_0(K)=C/I,\qquad H_1(K)=(C/I)[w],\qquad H_j(K)=0\ (j\ge2),
+ \qquad w=z e_{d+1}-\sum_i c_i e_i .
+\]
+Here \([w]\) denotes the generator of a free module of rank one,
+as is seen by mapping to \(K(\bar y;A_0)\). The relation defining
+\(w\) is a first-row syzygy. Thus \(w\in\M K_1\) by minimality just
+proved.
+
+Adjoin a divided-power variable of degree two. With \(T^{(-1)}=0\)
+the Tate complex has underlying module
+\(\bigoplus_{a\ge0}K T^{(a)}\), where \(T^{(a)}\) has degree \(2a\), and
+\[
+ d(\omega T^{(a)})=(d_K\omega)T^{(a)}
+             +(-1)^{|\omega|}(\omega\wedge w)T^{(a-1)}.
+\]
+The cycle condition and \(w\wedge w=0\) imply \(d^2=0\), including
+in characteristic two. Filter by \(a\le p\). The filtration is
+finite in each total degree and its first page is
+\(E^1_{p,q}=H_{q-p}(K)T^{(p)}\). For \(p\ge1\) the differential
+from \((p,p)\) to \((p-1,p)\) is the isomorphism taking \(1\) to
+\([w]\). Only \(C/I\) at \((0,0)\) survives. This gives a free
+resolution \(K\langle T\rangle\) of \(C/I\), minimal since the
+entries of \(w\) and \(d_K\) lie in \(\M\). Tensoring with \(l\)
+shows that \(\Tor^C_{2a}(C/I,l)\ne0\) for all \(a\), on the class
+of \(T^{(a)}\). The finite resolution \(U\) contradicts this.
+Reversal excludes \(b_{d-1}=d+1\) as well.
+
+\subsection{An alternating pairing in dimension three}
+Suppose \(U\) has ranks \((1,n,n,1)\). Identify \(U_0=U_3=C\) by
+bases and write \(d_i\) for its differentials. For distinct basis
+vectors \(e_a,e_b\) of \(U_1\) with \(a<b\), lift
+\(d_1(e_a)e_b-d_1(e_b)e_a\) through \(d_2\) to \(e_a\cdot e_b\).
+Extend bilinearly with zero diagonal and opposite values in reverse
+order. This makes \(x\cdot x=0\) identically. For \(x\in U_1\),
+\(y\in U_2\) define \(x\cdot y\in C\) by
+\[
+                     d_3(x\cdot y)=d_1(x)y-x\cdot d_2y.
+\]
+The right side is killed by \(d_2\), by the first product rule and
+\(d_1d_2=0\). Exactness and injectivity of \(d_3\) give a unique
+bilinear lift. Applying \(d_3\) gives
+\[
+ x\cdot d_3(1)=d_1(x),\qquad
+ (d_2y)\cdot y=0,\qquad
+ (d_2y)\cdot y'=-(d_2y')\cdot y .
+\]
+In the second identity the image is \(-d_2y\cdot d_2y=0\).
+The third follows by polarization. In particular the diagonal
+vanishing does not require division by two.
+
+Give the reversed dual the maps \(d_3^*,-d_2^*,d_1^*\) in degrees
+\(1,2,3\). The identities say precisely that the maps
+\[
+ s_0=s_3=1,\quad s_1(x)(y)=x\cdot y,\quad s_2(y)(x)=x\cdot y
+\]
+define a comparison \(U\to U^\vee\) lifting the identity of \(C/I\)
+by \eqref{dual}. It is a homotopy equivalence, hence an isomorphism
+modulo \(\M\). The determinants are units, so each \(s_i\) is an
+isomorphism. The form \(s_1d_2\) on \(U_2\) is alternating.
+Invert a parameter of \(D\) in \(C\), which gives a nonzero ring
+by regularity, and pass to a residue field. The complex there is
+split exact, so the alternating matrix has rank \(n-1\). Over any
+field a nonzero alternating form splits off a nonsingular plane by
+choosing a pair with nonzero pairing and taking its orthogonal
+complement. Induction gives even rank, so \(n\) is odd. This proves
+Theorem~\ref{D}(2).
+
+\subsection{Classification and the BEH implication}
+At the proposed total the sum of the \(r_i\) is \(2^{d-1}+1\).
+For \(d=1\) this forces \(r_1=2\), realized by two copies of a
+parameter Koszul complex. For \(d=2\) the tails are \((1,2)\) and
+\((2,1)\). For parameters \(x,y\) use the row \((x^2,xy,y^2)\) with
+columns \((-y,x,0)^{\mathsf t},(0,-y,x)^{\mathsf t}\), and its
+reversed dual. They are minimal, and inverting either parameter
+gives split exactness by elimination.
+
+For \(d=3\) the lower vector \((1,2,1)\) leaves one extra unit.
+Adding it to an end leaves the opposite pair \((1,3)\) in the
+term ranks, forcing the binomial tuple. Adding it to the middle
+gives \((1,4,4,1)\), excluded twice by part (2). For \(d=4\) the
+lower vector \((1,3,3,1)\) again leaves one extra unit. Its addition
+anywhere leaves one end pair \((1,4)\) unchanged. This proves
+part (3). In either excluded dimension a nonminimal complex at
+this total has exactly one contractible pair after minimization,
+by the total rank bound. The remaining ranks are binomial by
+\cite[Theorem A]{WP26}.
+
+Finally let \(d\ge3\) and suppose all \(c_j=b_j-\binom dj\) are
+nonnegative. Their sum is two and their alternating sum is zero.
+Thus one even index and one odd index each carry one extra unit.
+Both disjoint sets \(\{0,1\}\) and \(\{d-1,d\}\) must be met by
+these indices, since an unchanged end would force the binomial ranks.
+Index zero would give \(r_2=b_1-b_0=d-2\), and index \(d\) gives
+the same contradiction by duality. This leaves \(1,d-1\), possible
+by parity only for odd \(d\). But then \(b_0=b_d=1\) and
+\(b_1=d+1\), contradicting the almost complete intersection
+obstruction. This proves part (4).
+
+\section{The error term in the tensor square}\label{sec:square}
+
+Return to Section~\ref{sec:normal} and suppose \(D\) is the integral
+closure of \(A\) in a finite Galois extension of \(\Frac A\).
+Use \(N=H_0(P_B)\), \(L=\lambda N\), and \(h(X)=\sum_i h_i(X)\).
+The comparison we need is \cite[Proposition 4.1, \S4]{WP26}.
+We recall its proof to indicate where the exterior square enters and
+why it survives in residue characteristic two.
+
+\subsection{The lower estimate}
+Write \(\Gamma\) for inverse Dold--Kan and \(\mathcal N\) for
+normalization. Apply symmetric square, exterior square and tensor
+square levelwise to \(\Gamma P\), then normalize, to obtain
+\(S,E,T\) respectively. Antisymmetrization and multiplication give
+\[
+                  0\to E\to T\to S\to0,\qquad
+                  T\simeq P\otimes_D P .
+\]
+The equivalence is Eilenberg--Zilber. Normalization splits off the
+degenerate summands, hence commutes with scalar extension. In degrees
+above \(2d\) any two degeneracies of terms of degrees at most \(d\)
+have a common degeneracy, so the normalized squares vanish there.
+All three complexes are finite free with closed support, since
+simplicial homotopies coming from contractions are preserved by the
+levelwise functors. The sequence splits in each degree.
+Writing \(\chi_B(X)=\sum_i(-1)^i h_i(X)\), we have
+\begin{equation}\label{scalar}
+                     \chi_B(S)-\chi_B(E)=2^d L .
+\end{equation}
+Indeed \([S]-[E]=[P\otimes_D P]-2[E]=\psi^2[P]\) by the
+simplicial exterior-power formula for the second Adams operation
+with support \cite{KR00}. The localized Chern character in degree
+\(d\) multiplies by \(2^d\) under this operation. Apply
+\cite[Theorem 2.9]{Ma26} to the three perfect complexes and use
+\eqref{length}. This is the scalar identity of
+\cite[Proposition 3.2]{PW26} in mixed characteristic.
+
+Write \(s_i=h_i(S)\), \(e_i=h_i(E)\), and \(c_i\) for the length
+of the image of \(H_i(S_B)\to H_{i-1}(E_B)\). The long exact
+sequence gives \(h_i(T)=s_i-c_i+e_i-c_{i+1}\). Since \(c_0=0\),
+subtraction of \eqref{scalar} yields
+\begin{equation}\label{loss}
+ h(T)-2^dL=2e_0+2\sum_{i\ {\rm odd}}(s_i-c_i)
+            +2\sum_{\substack{i\ge2\\i\ {\rm even}}}(e_i-c_i).
+\end{equation}
+Always \(c_i\le s_i\). We need \(c_i\le e_i\) for even \(i\ge2\).
+The norm \(xy\mapsto x\otimes y+y\otimes x\) lifts twice the
+identity of \(S\) through \(T\). Thus \(c_i=0\) when \(2\) is a unit.
+
+For a free module \(V\) in characteristic two the sequence
+\[
+ 0\to\Fr^*V\longrightarrow\Sym^2 V\longrightarrow
+ \textstyle\bigwedge^2 V\to0,\qquad
+ 1\otimes v\mapsto v^2,\quad uv\mapsto u\wedge v
+\]
+is exact by the basis of squares and distinct products. The split
+degeneracy decomposition commutes with Frobenius pullback, with no
+flatness requirement. If \(D\) has characteristic two, normalization
+therefore gives \(0\to\Fr^*P\to S\to E\to0\).
+The first term has closed support and length \(d\), so
+Lemma~\ref{params} gives \(s_i=e_i\) for \(i\ge2\).
+
+In mixed characteristic \((0,2)\) we give the two-torsion argument
+of \cite[Lemma 4.1]{PW26}. Over \(D/2D\) the preceding sequence
+gives \(0\to Q\to S/2S\to E/2E\to0\), with
+\(Q=\Fr^*(P/2P)\). As a \(D\)-complex, \(Q\) has closed support
+by local contraction. Each term has a free resolution of length one
+since \(2\) is regular on \(D\). Successively attaching those resolutions
+in increasing order of the terms by mapping cones gives a free model
+in degrees \(0,\ldots,d+1\). Thus
+\(h_i(Q)=0\) for \(i\ge2\). It follows after derived base change that
+\(h_i(S/2S)=h_i(E/2E)\) for \(i\ge3\).
+For \(X=S,E\) put \(M_i=H_i(X_B)\) and
+\(u_i(X)=\lambda(M_i/2M_i)=\lambda(0:_{M_i}2)\) by additivity.
+Taking the cone of two before base change gives
+\[
+                 h_i(X/2X)=u_i(X)+u_{i-1}(X).
+\]
+Descending from \(i=2d+1\) to \(3\) yields \(u_i(S)=u_i(E)\)
+for every \(i\ge2\). The norm makes the connecting map factor through
+reduction modulo two. Hence \(c_i\le u_i(S)=u_i(E)\le e_i\)
+for \(i\ge2\), as needed.
+
+Finally \(H_0(E_B)=\bigwedge_B^2 N\). Indeed the coequalizer in
+simplicial degree zero for the exterior square of \(\Gamma(P_B)\)
+quotients \(\bigwedge^2 (P_B)_0\) by wedges with
+\(\im(\partial_1\otimes B)\). To see this, the two face maps on
+\((P_B)_0\oplus(P_B)_1\) send \((a,b)\) to \(a+\partial b\)
+and \(a\). Differences of wedges generate exactly that submodule.
+We have proved from \eqref{loss} that
+\[
+           h(P\otimes_D P)\ge 2^dL+2\lambda(\textstyle\bigwedge_B^2 N).
+\]
+
+\subsection{Keeping the first differential}
+The upper bound of \cite[Proposition 4.1]{WP26} uses the first page
+\[
+ E^1_{i,j}=P_i\otimes_D H_j(P_B)
+          \quad\Longrightarrow\quad H_{i+j}((P\otimes_D P)_B).
+\]
+Only \(j=0\) contributes to length by Lemma~\ref{params}. On this
+row the differential is \(\partial_i\otimes_D N\). Passing to
+homology loses twice the length of each image, once at its source and
+once at its target. All subsequent differentials have image of length
+zero, since they involve a different row. Thus
+\[
+ h(P\otimes_D P)=L\sum_{i=0}^d b_i
+          -2\sum_{i=1}^d\lambda\bigl(\im(\partial_i\otimes_D N)\bigr).
+\]
+Comparison proves \eqref{stable}.
+
+This calculation also recovers the total rank bound used above.
+For a minimal tiny complex use Lemma~\ref{special} in residue
+characteristic zero, then pass to a complete domain with algebraically
+closed residue field. Take a generically \'etale normalization \(A\)
+and pass to its integral closure in a Galois closure of the fraction
+field extension. This is finite by excellence and local by completeness.
+Ranks and tininess persist. Now \eqref{stable} and \(L>0\) force
+\(\delta\ge0\). Cancelling unit entries treats nonminimal complexes.
+
+\subsection{Sharpness at the next total}
+Let \(D=A=k[[x,y]]\) for an algebraically closed field of positive
+characteristic and \(M=D/(x^n,xy,y^n)\), \(n\ge2\). The resolution
+has first row \((x^n,xy,y^n)\) and second matrix
+\[
+                \begin{pmatrix}
+                    -y&0\\ x^{n-1}&-y^{n-1}\\0&x
+                \end{pmatrix}.
+\]
+Indeed a relation has first coefficient divisible by \(y\) and last
+coefficient divisible by \(x\), as seen modulo \(y\) and \(x\).
+Subtracting the corresponding columns leaves zero. Their independence
+follows from the outside entries. The ranks are \((1,3,2)\), so
+\(\delta=1\). Here \(B=A^{\mathrm{perf}}\) is flat over \(A\)
+by the free root tower, and normalized length of an extended
+finite-length module equals its original length. Hence \(L=2n-1\).
+The exterior square of the cyclic module \(N\) and the first image
+vanish. Over \(M\), projection from the second image to the two
+outside coordinates maps onto \(yM\oplus xM\). To see injectivity,
+observe that \(ya=xb=0\) implies that \(a,b\) have zero constant terms, with
+\(a\in(x,y^{n-1})M\), \(b\in(y,x^{n-1})M\), so
+\(x^{n-1}a=y^{n-1}b=0\). The image therefore has length
+\(2n-2=L-1\), also after normalized base change. The ratio to \(L\)
+tends to one. This proves Theorem~\ref{D}(5).
+
+\section{Graded complexes and folded differentials}\label{sec:graded}
+
+\subsection{The homogeneous column in dimension two}
+Let \(R=\bigoplus_{n\ge0}R_n\) be a two-dimensional Noetherian domain
+with \(R_0=k=\overline k\). Put \(\m=R_{>0}\).
+The homogeneous generators of \(\m\) generate \(R\) as a \(k\)-algebra
+by induction on degree. In particular \(\m\) has height two.
+A minimal graded tiny complex has degree-zero maps, entries in \(\m\)
+and finite-length nonzero graded homology, necessarily supported at
+\(\m\). For total rank four, positivity of the two tails forces both
+to be one. After a common shift the complex is
+\[
+ 0\longrightarrow R(-c)\xrightarrow{(g_1,g_2)^{\mathsf t}}
+ R(-a_1)\oplus R(-a_2)\xrightarrow{(f_1,f_2)}R\longrightarrow0 .
+\]
+Both entry ideals are \(\m\)-primary by local split exactness.
+
+Let \(S\) be the normalization of \(R\) in its fraction field.
+It is finite by Noether normalization and finiteness of normalization
+for affine algebras. We recall the grading argument. The grading map
+\(r_n\mapsto r_n t^n\) into \(R[t,t^{-1}]\) extends to the fraction
+field with values in \(\Frac(R)(t)\). An integral element maps into
+\(S[t,t^{-1}]\), since this ring is normal and contains the image of
+\(R\). The group law on the variable \(t\) makes the Laurent
+coefficients homogeneous, and evaluation at \(1\) recovers the
+element. Thus \(S\) is graded. Its degrees are bounded below by finite
+generation over \(R\), so powers of a nonzero element exclude negative
+degrees. The finite domain \(S_0\) over \(k\) is \(k\) itself.
+
+Normality in dimension two gives Cohen--Macaulayness by Serre's
+condition \(S_2\). The pair \(f_1,f_2\) is regular on \(S\), since
+its common zero set lies over \(\m\) and has codimension two.
+Consequently
+\[
+                 (g_1,g_2)=u(-f_2,f_1),\qquad
+                 0\ne u\in S_{c-a_1-a_2}.
+\]
+If \(u\) has positive degree, a minimal prime of \(uS\) has height
+one by the principal ideal theorem. It cannot lie over \(\m\), since
+every prime over \(\m\) is a closed point of the affine domain \(S\)
+and has height two. Yet it contains both \(g_i\), a contradiction.
+Thus \(u\in k^\times\) and \(c=a_1+a_2\). A graded basis change in
+the top term gives exactly \(K(f_1,f_2;R)\). This argument allows
+depth one.
+
+\subsection{Two changes of the constant ring}
+Both counterexamples have the same description. For a field \(k\)
+take a finite \(k\)-algebra \(L\) and set
+\[
+ S=L[x,y],\qquad R=k+(x,y)S,\qquad u\in L^\times\setminus k .
+\]
+Here we take precisely the following two choices.
+\begin{enumerate}
+\item \(k=\mathbb R,\ L=\mathbb C,\ u=\sqrt{-1}\). Then \(R\)
+is a domain over a non-algebraically-closed field.
+\item \(k=\overline k,\ L=k\times k\) with diagonal constants and
+\(u=(1,\zeta)\) for \(\zeta\in k^\times\setminus\{1\}\).
+Then \(R\) consists of pairs of polynomials with equal constant terms.
+The variables stand for \((x,x)\) and \((y,y)\).
+\end{enumerate}
+In either case \(R\) is finite over \(k[x,y]\) and has dimension
+two. Consider
+\[
+ 0\to R(-4)\xrightarrow{u(-y^2,x^2)^{\mathsf t}}
+      R(-2)^2\xrightarrow{(x^2,y^2)}R\to0 .
+\]
+The entries belong to \(R\), and the composite vanishes.
+The extension \(S/R=L/k\) is killed by \(\m\).
+Off \(\m\) the rings agree and the column is a unit multiple of the
+Koszul column on a pair generating the unit ideal there. The complex
+is minimal and tiny. More explicitly \(x^2,y^2\) is regular on \(S\),
+and every multiple in \(S\) of \((-y^2,x^2)\) has entries in \(R\).
+Hence \(H_1\) is \(S/uR\) up to shift, of dimension one over \(k\),
+and \(H_2=0\). The two entry ideals of a two-element Koszul complex
+coincide, and invertible basis changes preserve each entry ideal.
+Here \(ux^2\notin(x^2,y^2)R\) by degree two. This proves failure
+of graded Koszul rigidity in both cases.
+
+\subsection{A rank-eight differential module}
+Folding retains the parity of the exterior degree and permits maps
+which lower that degree by three. Compare the deformations of Koszul
+complexes studied by Banks and VandeBogert \cite{BV24}.
+In characteristic two, the rank bound for differential modules
+admitting a finite projective flag over regular Noetherian domains
+given in \cite[Theorem A]{Van26} is \(2^c\) for homology of
+codimension \(c\). The example below attains that bound.
+The exterior degrees give the required flag.
+Over \(S=k[x,y,z]\) with \(k\) any field, take the Koszul complex
+\(K=K(x^2,y^2,z^2;S)\) with differential \(d\) and set
+\[
+ U_{\bar0}=S\cdot1\oplus K_2,\qquad
+ U_{\bar1}=K_1\oplus S e_{123},\qquad
+ d'(e_{123})=v+xyz\cdot1,\quad
+ v=z^2e_{12}-y^2e_{13}+x^2e_{23}.
+\]
+Use \(d'=d\) on the other basis elements. The added map has zero
+composite with \(d\) in either order and squares to zero. Thus
+\((U,d')\) is a minimal free \(\Z/2\)-graded differential module,
+equivalently a differential graded module over \(S\) in even parity
+with zero differential. Its rank is \(4+4=8\).
+
+Write \(I=(x^2,y^2,z^2)\) and \(a=xyz\).
+An odd cycle has zero \(e_{123}\)-coordinate since its \(K_2\)
+component under \(d'\) is that coordinate times the nonzero vector
+\(v\) over a domain. The remaining condition
+is exactly the Koszul cycle condition in degree one, so
+\(H_{\bar1}(U)=0\). Koszul exactness gives the even cycles
+\(S\cdot1\oplus Sv\), and therefore
+\begin{equation}\label{folded}
+ H_{\bar0}(U)=\frac{S\cdot1\oplus Sv}{I\cdot1+S(a\cdot1+v)}
+                  \ \cong\ S/I,\qquad [b\cdot1+cv]\mapsto b-ca\bmod I .
+\end{equation}
+In particular the relation \(v=-a\cdot1\) eliminates one generator,
+leaving the class of \(xyz\) nonzero. The homology has dimension eight.
+The \emph{entry ideal} of \(d'\) is \(I+(xyz)\), an almost complete
+intersection of colength seven with four minimal monomial generators.
+A folded Koszul complex of rank eight has three Koszul generators and
+its entry ideal is generated by those three elements. The entry ideal
+is invariant under invertible changes of bases in both parities.
+This proves the required failure even after localization at \((x,y,z)\),
+and finishes Theorem~\ref{D}.
+
+In fact the distinction in \eqref{folded} is forced by rank.
+Over \(S_{(x,y,z)}\), a finite free differential module \(V\) with
+only even homology \(M=S/(I,a)\) would have rank at least twelve.
+To see this, localize throughout and let \(P\) be the minimal
+resolution of \(M\). Its first ranks are \(1,4\) and the last rank
+is three, the socle dimension with basis \(xy,xz,yz\).
+The Euler relation gives ranks \((1,4,6,3)\). Lift \(P_0\to M\)
+to even cycles in \(V\). Lift successively on \(P_1\) and \(P_2\)
+to maps \(f_i\) satisfying \(d_V f_i=f_{i-1}\partial_i\).
+The second lift uses odd acyclicity. The even cycles
+\(f_2\partial_3\) define a map \(P_3\to M\). Lift its negative
+through \(P_0\to M\) to \(b:P_3\to P_0\). Now
+\(f_2\partial_3+f_0 b\) consists of boundaries, giving \(f_3\).
+This constructs a map from the fold of \(P\) perturbed by \(b\)
+to \(V\). It is a quasi-isomorphism by the same elimination as in
+\eqref{folded}, since \(\partial_3\) is injective and the map on
+\(P_0\) induces the identity of \(M\).
+The cycles of its exact periodic cone are syzygies of arbitrarily
+high order, hence projective over a regular local ring of finite
+global dimension. Splitting the cycle sequences gives a contraction. Modulo the maximal ideal the
+perturbed fold has just the map induced by \(b\), of rank at most
+one. Its homology has dimension at least \(14-2=12\), which bounds
+the rank of \(V\) below by the homotopy equivalence.
+
+
+\section*{Computational verification}
+The standalone program \texttt{verify/verify.py} uses exact arithmetic.
+It checks uniform shifts, 1,117 tail identities for integral pure
+diagrams and the weighted block cancellations for selected unequal
+shifts. It tests length formulas and monomial counts, convolutions of
+fiber Betti sequences, the low-codimension ratios and the Hilbert
+function of the non-Cohen--Macaulay example. It enumerates the next
+total through dimension four and the two excess indices through
+dimension twelve. Further tests evaluate the Tate differential on
+specified cycles, a Pfaffian identity, and the image length for
+\(n=2,3,5,10\). The final suite tests the graded entry obstructions,
+multiplies the two polynomial matrices in both orders, counts the
+standard monomials of the entry ideal and computes homology through
+weight \(16\) over \(\Q,\mathbb F_2,\mathbb F_3\), with variables of
+weight two and exterior generators of weight one. The computations
+test finite instances. The general estimates, existence arguments
+and the full homology computation \eqref{folded} are proved above.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{MMRS26}
+\small
+\setlength{\itemsep}{3pt plus 1pt}
+
+\bibitem[And20]{And20}
+Y. Andr\'e,
+\doi{10.1090/jams/937}{Weak functoriality of Cohen--Macaulay algebras},
+J. Amer. Math. Soc. \textbf{33} (2020), no.~2, 363--380.
+
+\bibitem[Anon26]{Anon26}
+Anonymous,
+\emph{Sparse syzygy columns and Lech's conjecture in equal characteristic},
+preprint, September 2026, available on
+\href{https://mark-walker-22.github.io/Lech.html}{M.~E. Walker's project page}.
+
+\bibitem[AFH94]{AFH94}
+L.~L. Avramov, H.-B. Foxby, and B. Herzog,
+\doi{10.1006/jabr.1994.1057}{Structure of local homomorphisms},
+J. Algebra \textbf{164} (1994), no.~1, 124--145.
+
+\bibitem[BV24]{BV24}
+M. Banks and K. VandeBogert,
+\doi{10.1216/JCA.2024.16.151}{Differential modules with complete intersection homology},
+J. Commut. Algebra \textbf{16} (2024), no.~2, 151--172.
+
+\bibitem[BS22]{BS22}
+B. Bhatt and P. Scholze,
+\doi{10.4007/annals.2022.196.3.5}{Prisms and prismatic cohomology},
+Ann. of Math. (2) \textbf{196} (2022), no.~3, 1135--1275.
+
+\bibitem[BE77]{BE77}
+D.~A. Buchsbaum and D. Eisenbud,
+\doi{10.2307/2373926}{Algebra structures for finite free resolutions, and some structure theorems for ideals of codimension \(3\)},
+Amer. J. Math. \textbf{99} (1977), no.~3, 447--485.
+
+\bibitem[CLM\({}^+\)26]{CLM26}
+H. Cai, S. Lee, L. Ma, K. Schwede, and K. Tucker,
+\doi{10.1007/s00222-025-01399-w}{Perfectoid signature, perfectoid Hilbert--Kunz multiplicity, and an application to local fundamental groups},
+Invent. Math. \textbf{244} (2026), no.~2, 357--454.
+Numbering follows \arxiv{2209.04046}.
+
+\bibitem[CEM90]{CEM90}
+H. Charalambous, E.~G. Evans, and M. Miller,
+\doi{10.1090/S0002-9939-1990-1013967-1}{Betti numbers for modules of finite length},
+Proc. Amer. Math. Soc. \textbf{109} (1990), no.~1, 63--70.
+
+\bibitem[ES09]{ES09}
+D. Eisenbud and F.-O. Schreyer,
+\doi{10.1090/S0894-0347-08-00620-6}{Betti numbers of graded modules and cohomology of vector bundles},
+J. Amer. Math. Soc. \textbf{22} (2009), no.~3, 859--888.
+
+\bibitem[Ful98]{Ful98}
+W. Fulton,
+\doi{10.1007/978-1-4612-1700-8}{Intersection theory},
+second ed., Ergebnisse der Mathematik und ihrer Grenzgebiete (3),
+vol.~2, Springer, Berlin, 1998.
+
+\bibitem[HK84]{HK84}
+J. Herzog and M. K\"uhl,
+\doi{10.1080/00927878408823070}{On the Betti numbers of finite pure and linear resolutions},
+Comm. Algebra \textbf{12} (1984), no.~13, 1627--1646.
+
+\bibitem[HH92]{HH92}
+M. Hochster and C. Huneke,
+\doi{10.2307/2946563}{Infinite integral extensions and big Cohen--Macaulay algebras},
+Ann. of Math. (2) \textbf{135} (1992), no.~1, 53--89.
+
+\bibitem[IMW22]{IMW22}
+S.~B. Iyengar, L. Ma, and M.~E. Walker,
+\doi{10.2140/ant.2022.16.1213}{Multiplicities and Betti numbers in local algebra via lim Ulrich points},
+Algebra Number Theory \textbf{16} (2022), no.~5, 1213--1257.
+
+\bibitem[Kun74]{Kun74}
+E. Kunz,
+\doi{10.1016/0021-8693(74)90025-8}{Almost complete intersections are not Gorenstein rings},
+J. Algebra \textbf{28} (1974), no.~1, 111--115.
+
+\bibitem[KR00]{KR00}
+K. Kurano and P.~C. Roberts,
+\doi{10.1090/S0002-9947-00-02589-7}{Adams operations, localized Chern characters, and the positivity of Dutta multiplicity in characteristic \(0\)},
+Trans. Amer. Math. Soc. \textbf{352} (2000), no.~7, 3103--3116.
+
+\bibitem[Ma26]{Ma26}
+L. Ma,
+\href{https://lquanma1019.github.io/Lech.pdf}{\emph{Lech's conjecture in all characteristics}},
+preprint, 2026.
+
+\bibitem[MMRS26]{MMRS26}
+L. Ma, P.~M. McDonald, Rebecca R.G., and K. Schwede,
+\doi{10.1017/fmp.2026.10035}{The Brian\c con--Skoda theorem for pseudo-rational and Du Bois singularities and uniformity in excellent rings},
+Forum Math. Pi \textbf{14} (2026), e19, 1--24.
+
+\bibitem[Nag62]{Nag62}
+M. Nagata, \emph{Local rings}, Interscience Tracts in Pure and Applied
+Mathematics, vol.~13, Interscience, New York, 1962.
+
+\bibitem[Ope26]{Ope26}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Lechs-multiplicity-conjecture-September-23-2026/paper.pdf}{\emph{Lech's multiplicity conjecture}},
+preprint, September 2026.
+
+\bibitem[PW26]{PW26}
+Q. Peng and P. Wu,
+\emph{The Total Rank Conjecture in Mixed Characteristic \((0,2)\)},
+preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.25218053}{doi:10.5281/zenodo.25218053}.
+
+\bibitem[Rob89]{Rob89}
+P. Roberts,
+\doi{10.1007/978-1-4612-3660-3_23}{Intersection theorems},
+in \emph{Commutative algebra} (Berkeley, CA, 1987),
+Math. Sci. Res. Inst. Publ., vol.~15, Springer, New York, 1989, 417--436.
+
+\bibitem[Rob98]{Rob98}
+P.~C. Roberts,
+\doi{10.1017/CBO9780511529986}{Multiplicities and Chern classes in local algebra},
+Cambridge Tracts in Mathematics, vol.~133, Cambridge University Press,
+Cambridge, 1998.
+
+\bibitem[Sei89]{Sei89}
+G. Seibert,
+\doi{10.1016/0021-8693(89)90164-6}{Complexes with homology of finite length and Frobenius functors},
+J. Algebra \textbf{125} (1989), no.~2, 278--287.
+
+\bibitem[Sta26]{Sta26}
+The Stacks Project Authors,
+\emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/03C3}{Tag~03C3}.
+
+\bibitem[Tab84]{Tab84}
+M. Taba\^a,
+\emph{Sur les homomorphismes d'intersection compl\`ete},
+C. R. Acad. Sci. Paris S\'er. I Math. \textbf{298} (1984), no.~18, 437--439.
+
+\bibitem[Van26]{Van26}
+K. VandeBogert,
+\emph{Carlsson's conjecture and the generalized total rank conjecture in characteristic two},
+preprint, 2026, \arxiv{2607.22844}.
+
+\bibitem[VW25]{VW25}
+K. VandeBogert and M.~E. Walker,
+\doi{10.1215/00127094-2024-0027}{The total rank conjecture in characteristic \(2\)},
+Duke Math. J. \textbf{174} (2025), no.~2, 287--312,
+\arxiv{2305.09771}.
+
+\bibitem[WP26]{WP26}
+P. Wu and Q. Peng,
+\emph{Equality in Avramov's Total Rank Conjecture Across All Characteristics and the Cohen--Macaulay Dichotomy for VandeBogert--Walker's Conjecture},
+preprint, December 2026,
+\href{https://doi.org/10.5281/zenodo.25223652}{doi:10.5281/zenodo.25223652}.
+\end{thebibliography}
+\end{document}
