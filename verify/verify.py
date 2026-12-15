@@ -53,10 +53,11 @@ def compute_D_i(a, i):
     return total
 
 
-def hk_pure_resolution(a):
-    """
-    Primitive integral pure diagram b = (b_0,...,b_d), tails r = (r_1,...,r_d),
-    and Herzog-Kuhl length L = C / d! for pure resolution with shifts 0=a_0 < a_1 < ... < a_d.
+def hk_pure_diagram(a):
+    """Primitive integral Herzog-Kuhl diagram, its tails and formal length C/d!.
+
+    A resolution may require a positive multiple of the primitive diagram.
+    The moment and tail identities alone do not establish realizability.
     """
     d = len(a) - 1
     raw = []
@@ -106,23 +107,28 @@ def test_theorem_A_proposition_C_exactness():
                 )
                 check(((-1) ** i) * Di > 0, "Failed condition: ((-1) ** i) * Di > 0")
 
-    # 1b. Unequal shifts: verify (-1)^i D_i > 0 and simultaneous exact equality on Herzog-Kuhl pure resolutions
+    # 1b. Unequal shifts and numerical equalities on integral pure diagrams.
+    # The primitive diagram below fails the necessary r_2 >= d-1 in dimension 3.
+    b, r, _ = hk_pure_diagram((0, 1, 3, 4))
+    check(b == [1, 2, 2, 1] and r[1] == 1, "primitive diagram obstruction")
+    diagrams = 0
     checked = 0
     for d in range(1, 6):
         max_val = 9 if d <= 4 else 8
         for rest in combinations(range(1, max_val + 1), d):
             a = (0,) + rest
-            _b, r, L = hk_pure_resolution(a)
+            _b, r, L = hk_pure_diagram(a)
+            diagrams += 1
             for i in range(1, d + 1):
                 Di = compute_D_i(a, i)
                 check(((-1) ** i) * Di > 0, "Failed condition: ((-1) ** i) * Di > 0")
                 bound = Fraction(r[i - 1], math.factorial(d)) / abs(Di)
                 check(
-                    bound == L, f"Sharpness fail at a={a}, i={i}: bound={bound}, L={L}"
+                    bound == L, f"Pure diagram at a={a}, i={i}: bound={bound}, L={L}"
                 )
                 checked += 1
 
-    check(checked == 1117, f"pure tail count {checked}")
+    check(diagrams == 311 and checked == 1117, f"pure counts {diagrams}, {checked}")
 
     # 1c. Verify Vandermonde exact averaging identities for unequal shifts (d=1..5)
     for d in range(1, 6):
@@ -166,7 +172,7 @@ def test_theorem_A_proposition_C_exactness():
     )
 
 
-def test_theorem_B_length_and_abs():
+def test_theorem_B_length_examples():
     print("[2/7] Theorem B. Colengths and a non-Cohen-Macaulay example")
     # Example 1: R/(x^2, xy, y^2) over k[[x,y]]: d=2, b=(1,3,2), r=(1,2), a=(0,2,3), L=3
     a = (0, 2, 3)
@@ -217,8 +223,8 @@ def test_theorem_B_length_and_abs():
     # Example 3: R/m^2 over k[[x_1,...,x_d]] (d=2..6): L = d+1, b_1 = C(d+1, 2), a = (0, 2, 3, ..., d+1)
     for d in range(2, 7):
         a = (0,) + tuple(range(2, d + 2))
-        b, r, L = hk_pure_resolution(a)
-        # Check that minimal resolution of R/m^2 has b_0 = 1, b_1 = C(d+1, 2), and L = d+1.
+        b, r, L = hk_pure_diagram(a)
+        # Compare the diagram with the known numbers for R/m^2.
         check(
             b[0] == 1 and b[1] == math.comb(d + 1, 2) and L == d + 1,
             "Failed condition: b[0] == 1 and b[1] == math.comb(d + 1, 2) and L == d + 1",
@@ -453,10 +459,90 @@ def test_theorem_D_next_gap_and_beh_equivalence():
     )
 
 
-def test_tate_and_be_algebra():
-    print("[5/7] Theorem D. Tate differentials and an alternating matrix")
+def check_tate_homology(d, max_weight=8):
+    """Full weight slices over k[x_1,...,x_d,y]/(y^2), with w = y e_y.
 
-    # 5a. Evaluate the divided-power differential for fixed integral cycles.
+    Monomials have ordinary degree, each exterior generator has weight 1,
+    and T^(a) has weight 2a. Both parts of the differential preserve weight.
+    A basis key is (exponent tuple ending in the y exponent, wedge mask, a).
+    """
+    y_bit = 1 << d
+    zero = (0,) * (d + 1)
+    y = (0,) * d + (1,)
+
+    def monomials(degree, xs_left):
+        if xs_left == 0:
+            if degree <= 1:
+                yield (degree,)
+            return
+        for i in range(degree + 1):
+            for tail in monomials(degree - i, xs_left - 1):
+                yield (i,) + tail
+
+    def differential(exps, mask, a):
+        col = {}
+        sign = 1
+        for i in range(d + 1):
+            bit = 1 << i
+            if mask & bit:
+                if bit != y_bit or not exps[-1]:  # y^2 = 0
+                    target = exps[:i] + (exps[i] + 1,) + exps[i + 1:]
+                    col[target, mask ^ bit, a] = sign
+                sign = -sign
+        # e_y is last, so right exterior multiplication needs no reordering.
+        if a and not mask & y_bit and not exps[-1]:
+            col[exps[:-1] + (1,), mask | y_bit, a - 1] = sign
+        return col
+
+    mons = [list(monomials(t, d)) for t in range(max_weight + 1)]
+    for weight in range(max_weight + 1):
+        by_degree = [[] for _ in range(weight + 1)]
+        for mask in range(2 * y_bit):
+            wedge = bin(mask).count("1")
+            for a in range((weight - wedge) // 2 + 1):
+                degree = wedge + 2 * a
+                for exps in mons[weight - degree]:
+                    by_degree[degree].append((exps, mask, a))
+        columns = {key: differential(*key) for part in by_degree for key in part}
+        for degree, part in enumerate(by_degree):
+            targets = set(by_degree[degree - 1]) if degree else set()
+            for key in part:
+                square = {}
+                for mid, c in columns[key].items():
+                    check(mid in targets, f"Tate degree or weight at {key}")
+                    for row, v in columns[mid].items():
+                        square[row] = square.get(row, 0) + c * v
+                # Integer coefficients give the square over all three fields.
+                check(not any(square.values()), f"Tate square at d={d}, {key}")
+
+        if weight and weight % 2 == 0:
+            a = weight // 2
+            check(columns[zero, 0, a] == {(y, y_bit, a - 1): 1}, f"d(T^({a}))")
+
+        for prime in (2, 3, 5):
+            context = f"d={d}, p={prime}, weight={weight}"
+            for koszul_only in (True, False):
+                parts = [[columns[key] for key in part if not koszul_only or key[2] == 0]
+                         for part in by_degree]
+                ranks = [column_rank(cols, prime) for cols in parts] + [0]
+                if koszul_only and weight == 2:
+                    # Confirm the actual cycle killed by d(T) is not a boundary.
+                    w = (y, y_bit, 0)
+                    check(not columns[w], f"w is not a cycle: {context}")
+                    check(column_rank(parts[2] + [{w: 1}], prime) == ranks[2] + 1,
+                          f"w is a Koszul boundary: {context}")
+                for degree, part in enumerate(parts):
+                    hom = len(part) - ranks[degree] - ranks[degree + 1]
+                    expected = int((weight, degree) == (0, 0) or
+                                   (koszul_only and (weight, degree) == (2, 1)))
+                    check(hom == expected,
+                          f"{context}, K only={koszul_only}, H_{degree} has dimension {hom}")
+
+
+def test_tate_and_be_algebra():
+    print("[5/7] Theorem D. Tate differentials, homology and an alternating matrix")
+
+    # 5a. These cycles are Koszul boundaries. They test signs and d^2 only.
     # Basis of K_k: subsets S of {0..d} of size k (represented as bitmask)
     def check_tate(d, mod):
         n = d + 1
@@ -533,7 +619,11 @@ def test_tate_and_be_algebra():
     for d, mod in product((2, 3, 4), (0, 2, 3)):
         check_tate(d, mod)
 
-    # 5b. Alternation, Pfaffian kernel and rank for one matrix over Q and F_2.
+    # 5b. Test the nonzero H_1 class and its cancellation after adjoining T.
+    for d in (2, 3, 4):
+        check_tate_homology(d)
+
+    # 5c. Alternation, Pfaffian kernel and rank for one matrix over Q and F_2.
     # Take one 5x5 skew-symmetric matrix M over Z with Pfaffians p_1..p_5
     # Verify M * p = 0, p^T * M = 0, and rank(M) = 4 (even!) over both Q and F_2
     M = [
@@ -570,7 +660,8 @@ def test_tate_and_be_algebra():
             "alternating rank",
         )
     print(
-        "    PASSED (Tate K<T> d^2=0 over Z, F_2, F_3 for d=2..4; BE Pfaffian check over Z & F_2)."
+        "    PASSED (Tate squares, H_1 cancellation through weight 8 over F_2, F_3, F_5 "
+        "for d=2..4, Pfaffian kernels and ranks)."
     )
 
 
@@ -594,7 +685,7 @@ def test_tensor_square_stability():
                 return None
             return idx[(a, b)]
 
-        # Build matrix of d2 tensor N_0 : M^2 -> M^3 over Q (using exact row reduction)
+        # Build integral columns of d2 tensor N_0 : M^2 -> M^3 once for all fields.
         # Rows: 3*L, Cols: 2*L
         # d2 cols: col 0 is (-y, x^{n-1}, 0), col 1 is (0, -y^{n-1}, x)
         entries = [
@@ -603,47 +694,26 @@ def test_tensor_square_stability():
             (1, 1, (0, n - 1), -1),
             (2, 1, (1, 0), 1),
         ]
-        mat = [[Fraction(0)] * (2 * L) for _ in range(3 * L)]
+        columns = [{} for _ in range(2 * L)]
         for r_blk, c_blk, mon, coeff in entries:
             for bi, bm in enumerate(basis):
                 res = mul_mon(bm, mon)
                 if res is not None:
-                    mat[r_blk * L + res][c_blk * L + bi] += coeff
+                    columns[c_blk * L + bi][r_blk, res] = coeff
 
-        # Compute exact rank via Gaussian elimination over Q
-        rank = 0
-        R_cnt, C_cnt = len(mat), len(mat[0])
-        for c in range(C_cnt):
-            piv = None
-            for r in range(rank, R_cnt):
-                if mat[r][c] != 0:
-                    piv = r
-                    break
-            if piv is None:
-                continue
-            mat[rank], mat[piv] = mat[piv], mat[rank]
-            pv = mat[rank][c]
-            mat[rank] = [v / pv for v in mat[rank]]
-            for r in range(R_cnt):
-                if r != rank and mat[r][c] != 0:
-                    fac = mat[r][c]
-                    mat[r] = [mat[r][j] - fac * mat[rank][j] for j in range(C_cnt)]
-            rank += 1
-
-        # Verify im(d2 tensor N_0) has length 2n - 2 = L - 1 <= delta * L = L.
-        check(rank == L - 1, f"Expected rank {L - 1}, got {rank} at n={n}")
-        # Also verify h(T) = 4*L + 2*(L - rank) = 6*L - 2*rank = 4*L + 2 >= 4*L
-        h_T = 6 * L - 2 * rank
-        check(
-            h_T == 4 * L + 2 and 4 * L <= h_T <= 6 * L,
-            "Failed condition: h_T == 4 * L + 2 and 4 * L <= h_T <= 6 * L",
-        )
+        for prime in (0, 2, 3, 5, 7):
+            rank = column_rank(columns, prime)
+            check(rank == 2 * n - 2 == L - 1,
+                  f"tensor image rank {rank} at n={n}, characteristic={prime}")
+            # d1 is zero on M. Add the three homology dimensions.
+            h_T = L + (3 * L - rank) + (2 * L - rank)
+            check(h_T == 4 * L + 2, f"tensor length at n={n}, characteristic={prime}")
 
     for n in (2, 3, 5, 10):
         check_image(n)
 
     print(
-        "    PASSED (exact Gaussian elimination confirms im(d2 tensor N_0) = L-1 <= delta*L sharpness for n=2,3,5,10)."
+        "    PASSED (rank L-1 over Q, F_2, F_3, F_5, F_7 for n=2,3,5,10, deficit one)."
     )
 
 
@@ -783,7 +853,7 @@ def main():
     print("BETTI NUMBERS AND MULTIPLICITIES: THEOREMS A-D")
     print("=" * 74)
     test_theorem_A_proposition_C_exactness()
-    test_theorem_B_length_and_abs()
+    test_theorem_B_length_examples()
     test_theorem_C_lech_strengthening()
     test_theorem_D_next_gap_and_beh_equivalence()
     test_tate_and_be_algebra()
